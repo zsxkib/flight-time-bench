@@ -1,29 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="680" viewBox="0 0 800 425">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="768" viewBox="0 0 800 480">
 <title>How far out were they? · 160 wrong answers</title>
-<rect width="800" height="425" fill="#faf7ee"/>
-<g font-family="Baskerville, Georgia, Times New Roman, serif" style="font-variant-numeric:tabular-nums">
-<text x="36" y="64" fill="#14293e" font-size="42" text-anchor="start">How far out were they?</text>
-<text x="36" y="102" fill="#16543f" font-size="25" text-anchor="start" font-style="italic">160 wrong answers</text>
-<rect x="36" y="124" width="728" height="1" fill="#14293e"/>
-<text x="36" y="174" fill="#14293e" font-size="25" text-anchor="start">2h too short</text>
-<rect x="213" y="158" width="479" height="16" fill="#d7dbd3"/>
-<rect x="213" y="158" width="26.9438" height="16" fill="#14293e"/>
-<text x="764" y="176" fill="#14293e" font-size="32" text-anchor="end">9</text>
-<text x="36" y="229" fill="#14293e" font-size="25" text-anchor="start">1h too short</text>
-<rect x="213" y="213" width="479" height="16" fill="#d7dbd3"/>
-<rect x="213" y="213" width="119.75" height="16" fill="#16543f"/>
-<text x="764" y="231" fill="#16543f" font-size="32" text-anchor="end">40</text>
-<text x="36" y="284" fill="#14293e" font-size="25" text-anchor="start">1h too long</text>
-<rect x="213" y="268" width="479" height="16" fill="#d7dbd3"/>
-<rect x="213" y="268" width="221.537" height="16" fill="#16543f"/>
-<text x="764" y="286" fill="#16543f" font-size="32" text-anchor="end">74</text>
-<text x="36" y="339" fill="#14293e" font-size="25" text-anchor="start">2h too long</text>
-<rect x="213" y="323" width="479" height="16" fill="#d7dbd3"/>
-<rect x="213" y="323" width="86.8187" height="16" fill="#14293e"/>
-<text x="764" y="341" fill="#14293e" font-size="32" text-anchor="end">29</text>
-<text x="36" y="394" fill="#14293e" font-size="25" text-anchor="start">Other</text>
-<rect x="213" y="378" width="479" height="16" fill="#d7dbd3"/>
-<rect x="213" y="378" width="23.95" height="16" fill="#14293e"/>
-<text x="764" y="396" fill="#14293e" font-size="32" text-anchor="end">8</text>
+<rect width="800" height="480" fill="#faf7ee"/>
+<g font-family="Baskerville, Georgia, Times New Roman, serif" style="font-variant-numeric:lining-nums tabular-nums">
+<text x="65" y="84" fill="#14293e" font-size="36" text-anchor="start">How far out were they?</text>
+<text x="64" y="116" fill="#46565e" font-size="19" text-anchor="start" letter-spacing="0.12em">160 WRONG ANSWERS</text>
+<rect x="64" y="150" width="672" height="1" fill="#14293e"/>
+<text x="64" y="204" fill="#14293e" font-size="26" text-anchor="start">2h short</text>
+<rect x="220" y="191" width="53.5135" height="10" fill="#14293e"/>
+<text x="287.514" y="204" fill="#14293e" font-size="26" text-anchor="start">9</text>
+<text x="64" y="256" fill="#14293e" font-size="26" text-anchor="start">1h short</text>
+<rect x="220" y="243" width="237.838" height="10" fill="#16543f"/>
+<text x="471.838" y="256" fill="#16543f" font-size="26" text-anchor="start">40</text>
+<text x="64" y="308" fill="#14293e" font-size="26" text-anchor="start">1h long</text>
+<rect x="220" y="295" width="440" height="10" fill="#16543f"/>
+<text x="674" y="308" fill="#16543f" font-size="26" text-anchor="start">74</text>
+<text x="64" y="360" fill="#14293e" font-size="26" text-anchor="start">2h long</text>
+<rect x="220" y="347" width="172.432" height="10" fill="#14293e"/>
+<text x="406.432" y="360" fill="#14293e" font-size="26" text-anchor="start">29</text>
+<text x="64" y="412" fill="#14293e" font-size="26" text-anchor="start">Other</text>
+<rect x="220" y="399" width="47.5676" height="10" fill="#14293e"/>
+<text x="281.568" y="412" fill="#14293e" font-size="26" text-anchor="start">8</text>
 </g>
 </svg>
