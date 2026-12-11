@@ -1,8 +1,10 @@
 # i land 4 minutes before i take off
 
+a flight time benchmark for 11 GPT models. [18 flights](flights.csv) between Helsinki and Edinburgh, 1,944 replies, no tools.
+
 > If I leave Helsinki at 2:04 a.m. on 26 October 2025 and land in Edinburgh at 2:00 a.m. that day, how long was my flight?
 
-i asked 11 GPT models with and without [typos](#what-if-i-spell-it-fligth) and got all four of these. which would you pick?
+i got all four of these answers. which would you pick?
 
 **1h 56m** · **2h 56m** · **3h 56m** · **4h 56m**
 
@@ -16,13 +18,13 @@ i asked 11 GPT models with and without [typos](#what-if-i-spell-it-fligth) and g
 | take off in Helsinki | 02:04 | 23:04 the night before |
 | land in Edinburgh | 02:00 | 02:00 |
 
-97 of 108 answers got it right. here's one of each from the archive.
+i asked each of 27 model and effort combinations twice as written and twice with [typos](#what-if-i-spell-it-fligth). that's 108 replies for this flight. the grader marked 97 right.
 
 [1h 56m](answers.jsonl#L665) · [2h 56m](answers.jsonl#L593) · [3h 56m](answers.jsonl#L451) · [4h 56m](answers.jsonl#L450)
 
-</details>
+the 1h 56m reply corrected itself to **2h 56m** in the same message. the grader counted the first bold duration.
 
-i tried [18 flights](flights.csv) between Helsinki and Edinburgh. 1,944 answers, no tools.
+</details>
 
 GPT-6 Luna got **18/72** right on low reasoning effort. same questions on high, **72/72**.
 
@@ -36,7 +38,7 @@ GPT-6.2 Sol and GPT-6.2 Astra both got 216/216. i only ran the GPT-5.6 models on
 
 ![Correct answers out of 72 by effort. GPT-6.3 Astra scored 71, 72 and 72. GPT-5.6 Sol got all 72 right on low. Dashes mark untested settings.](charts/scores.svg)
 
-GPT-6.3 Astra got the right answer on its only miss. it just gave a wrong one first.
+in **3 of the 160 misses**, the model explicitly wrote “Correction:” and gave the right answer in the same reply. [GPT-6 Sol](answers.jsonl#L665), [GPT-6.1 Terra](answers.jsonl#L1152) and [GPT-6.3 Astra](answers.jsonl#L1789) all did it. that was Astra's only miss.
 
 <details>
 <summary>would you give it the point?</summary>
@@ -94,7 +96,7 @@ on 7 October 2026 i tried seven models on low effort with web search available. 
 
 October had blinded human review. December used a script. the dates and grading both changed so this can't tell us how much search helped.
 
-the script agrees with 502/504 human grades. the two disagreements were [C165](answers.jsonl#L2391) and [C237](answers.jsonl#L2406).
+the script agrees with 502/504 human grades. it marked both [C165](answers.jsonl#L2391) and [C237](answers.jsonl#L2406) right. the human review marked both wrong.
 
 ## test your model
 
