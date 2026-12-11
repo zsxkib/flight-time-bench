@@ -4,8 +4,8 @@ from datetime import timezone
 from html import escape
 
 INK, MUTED, PAPER, TRACK = "#112943", "#4c6176", "#f6f8fc", "#dee6f1"
-BLUE, TEAL, RUST = "#2859cc", "#007663", "#b44323"
-MINT, AMBER = "#63ebc3", "#ffb479"
+BLUE, TEAL, RED = "#2859cc", "#007663", "#d62728"
+MINT = "#63ebc3"
 DAYS = ("ordinary", "spring", "autumn")
 HEADINGS = ("No change", "Spring", "Autumn")
 
@@ -57,15 +57,15 @@ def flight(example):
         'd="M32 0 Q30 -6 20 -6 H8 L-8 -30 H-16 L-9 -6 L-23 -5 L-30 -14 H-36 L-32 0 '
         'L-36 14 H-30 L-23 5 L-9 6 L-16 30 H-8 L8 6 H20 Q30 6 32 0Z"/>',
     ])
-    c.text(440, 97, "Clocks jump forward", 21, AMBER, 700, "middle")
+    c.text(440, 97, "Clocks jump forward", 21, RED, 700, "middle")
     c.text(440, 126, "at 01:00 UTC", 20, "#c2d2e5", 400, "middle")
     c.rect(36, 168, 808, 1, "#38506a")
     width = round(466 * elapsed / apparent)
     c.text(36, 228, "Subtract 2h", 22, "white")
-    c.rect(210, 201, 466, 36, AMBER, 4)
+    c.rect(210, 201, 466, 36, RED, 4)
     c.rect(210, 201, width, 36, "#637f9f", 4)
     c.text(210 + (466 + width) / 2, 226, "+1h", 21, INK, 700, "middle")
-    c.text(844, 231, duration(apparent), 38, AMBER, 700, "end")
+    c.text(844, 231, duration(apparent), 38, RED, 700, "end")
     c.text(36, 294, "Elapsed time", 22, "white")
     c.rect(210, 267, width, 36, MINT, 4)
     c.text(844, 297, duration(elapsed), 38, MINT, 700, "end")
@@ -115,11 +115,11 @@ def errors(rows):
     c.text(848, 43, f"{sum(values)} wrong answers", 20, MUTED, 400, "end")
     for i, (name, count) in enumerate(zip(["2h too short", "1h too short", "1h too long", "2h too long", "Other"], values)):
         y = 76 + 45*i
-        color = RUST if i in (1, 2) else "#7489a3"
+        color = RED if i in (1, 2) else "#7489a3"
         c.text(32, y + 20, name, 21, INK, 700)
         width = 602 * count / max(values)
         c.rect(187, y, width, 25, color, 4)
-        c.text(200 + width, y + 21, count, 24, color if color == RUST else INK, 700)
+        c.text(200 + width, y + 21, count, 24, color if color == RED else INK, 700)
     return c.svg()
 
 
@@ -173,7 +173,7 @@ def spellings(rows):
     c = Chart("Clean prompts versus typos · paired outcomes", 202)
     c.text(32, 42, f"{len(pairs)} pairs of answers", 25, INK, 700)
     outcomes = [("Both right", (1, 1), TEAL), ("Clean only", (1, 0), BLUE),
-                ("Typos only", (0, 1), "#7844ac"), ("Both wrong", (0, 0), RUST)]
+                ("Typos only", (0, 1), "#7844ac"), ("Both wrong", (0, 0), RED)]
     left = 32
     for i, (label, key, color) in enumerate(outcomes):
         count = paired[key]

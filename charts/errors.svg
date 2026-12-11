@@ -8,11 +8,11 @@
 <rect x="187.00" y="76" width="73.22" height="25" fill="#7489a3" rx="4"/>
 <text x="273.2162162162162" y="97" fill="#112943" font-size="24" font-weight="700" text-anchor="start">9</text>
 <text x="32" y="141" fill="#112943" font-size="21" font-weight="700" text-anchor="start">1h too short</text>
-<rect x="187.00" y="121" width="325.41" height="25" fill="#b44323" rx="4"/>
-<text x="525.4054054054054" y="142" fill="#b44323" font-size="24" font-weight="700" text-anchor="start">40</text>
+<rect x="187.00" y="121" width="325.41" height="25" fill="#d62728" rx="4"/>
+<text x="525.4054054054054" y="142" fill="#d62728" font-size="24" font-weight="700" text-anchor="start">40</text>
 <text x="32" y="186" fill="#112943" font-size="21" font-weight="700" text-anchor="start">1h too long</text>
-<rect x="187.00" y="166" width="602.00" height="25" fill="#b44323" rx="4"/>
-<text x="802.0" y="187" fill="#b44323" font-size="24" font-weight="700" text-anchor="start">74</text>
+<rect x="187.00" y="166" width="602.00" height="25" fill="#d62728" rx="4"/>
+<text x="802.0" y="187" fill="#d62728" font-size="24" font-weight="700" text-anchor="start">74</text>
 <text x="32" y="231" fill="#112943" font-size="21" font-weight="700" text-anchor="start">2h too long</text>
 <rect x="187.00" y="211" width="235.92" height="25" fill="#7489a3" rx="4"/>
 <text x="435.9189189189189" y="232" fill="#112943" font-size="24" font-weight="700" text-anchor="start">29</text>

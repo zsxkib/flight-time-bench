@@ -11,14 +11,14 @@
 <path d="M214 97 Q440 -19 666 97" fill="none" stroke="#90b6d9" stroke-width="2" stroke-dasharray="6 6"/>
 <circle cx="214" cy="97" r="6" fill="#63ebc3"/><circle cx="666" cy="97" r="6" fill="#63ebc3"/>
 <path transform="translate(440 39)" fill="#63ebc3" stroke="#112943" stroke-width="3" d="M32 0 Q30 -6 20 -6 H8 L-8 -30 H-16 L-9 -6 L-23 -5 L-30 -14 H-36 L-32 0 L-36 14 H-30 L-23 5 L-9 6 L-16 30 H-8 L8 6 H20 Q30 6 32 0Z"/>
-<text x="440" y="97" fill="#ffb479" font-size="21" font-weight="700" text-anchor="middle">Clocks jump forward</text>
+<text x="440" y="97" fill="#d62728" font-size="21" font-weight="700" text-anchor="middle">Clocks jump forward</text>
 <text x="440" y="126" fill="#c2d2e5" font-size="20" font-weight="400" text-anchor="middle">at 01:00 UTC</text>
 <rect x="36.00" y="168" width="808.00" height="1" fill="#38506a" rx="0"/>
 <text x="36" y="228" fill="white" font-size="22" font-weight="400" text-anchor="start">Subtract 2h</text>
-<rect x="210.00" y="201" width="466.00" height="36" fill="#ffb479" rx="4"/>
+<rect x="210.00" y="201" width="466.00" height="36" fill="#d62728" rx="4"/>
 <rect x="210.00" y="201" width="350.00" height="36" fill="#637f9f" rx="4"/>
 <text x="618.0" y="226" fill="#112943" font-size="21" font-weight="700" text-anchor="middle">+1h</text>
-<text x="844" y="231" fill="#ffb479" font-size="38" font-weight="700" text-anchor="end">4h 01m</text>
+<text x="844" y="231" fill="#d62728" font-size="38" font-weight="700" text-anchor="end">4h 01m</text>
 <text x="36" y="294" fill="white" font-size="22" font-weight="400" text-anchor="start">Elapsed time</text>
 <rect x="210.00" y="267" width="350.00" height="36" fill="#63ebc3" rx="4"/>
 <text x="844" y="297" fill="#63ebc3" font-size="38" font-weight="700" text-anchor="end">3h 01m</text>
