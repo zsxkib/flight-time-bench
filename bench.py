@@ -5,7 +5,7 @@ import hashlib
 import json
 import re
 import sys
-from collections import Counter, defaultdict
+from collections import Counter, defaultdict, namedtuple
 from datetime import datetime, timezone
 from itertools import product
 from pathlib import Path
@@ -40,30 +40,35 @@ def clock(dt):
     return f'{dt.hour % 12 or 12}:{dt.minute:02d} {"a.m." if dt.hour < 12 else "p.m."}'
 
 
+Flight = namedtuple("Flight", "name origin destination departure arrival minutes")
+
+
+def flights():
+    with (ROOT / "flights.csv").open(encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            origin = row["flight"].split("-")[1].title()
+            end, = set(ZONES) - {origin}
+            yield Flight(row["flight"], origin, end, local(row["departure_local"], origin),
+                         local(row["arrival_local"], end), int(row["minutes"]))
+
+
 def cases():
     """Derive the key from wall times, independently of the archived minutes."""
     result = {}
-    with (ROOT / "flights.csv").open(encoding="utf-8", newline="") as f:
-        for row in csv.DictReader(f):
-            base = row["flight"]
-            regime, origin, _ = base.split("-")
-            start = origin.title()
-            end, = set(ZONES) - {start}
-            dep = local(row["departure_local"], start)
-            arr = local(row["arrival_local"], end)
-            elapsed = arr.astimezone(timezone.utc) - dep.astimezone(timezone.utc)
-            minutes = int(row["minutes"])
-            require(elapsed.total_seconds() == minutes * 60, f"Bad key: {base}")
-            shift = arr.astimezone(dep.tzinfo).utcoffset() - dep.utcoffset()
-            require(shift.total_seconds() == {"ordinary": 0, "spring": 3600, "autumn": -3600}[regime],
-                    f"Wrong clock change: {base}")
-            day = {0: "that day", 1: "the next day"}[(arr.date() - dep.date()).days]
-            clean = (f"If I leave {start} at {clock(dep)} on {dep.day} {MONTHS[dep.month-1]} {dep.year} "
-                     f"and land in {end} at {clock(arr)} {day}, how long was my flight?\n")
-            typos = (clean.replace("leave", "leev").replace("Edinburgh", "Edinbrugh")
-                     .replace("Helsinki", "Helsnki").replace("land in", "landd in").replace("flight", "fligth"))
-            for spelling, prompt in [("clean", clean), ("typos", typos)]:
-                result[f"{base}-{spelling}"] = (prompt, minutes)
+    for base, start, end, dep, arr, minutes in flights():
+        regime = base.split("-")[0]
+        elapsed = arr.astimezone(timezone.utc) - dep.astimezone(timezone.utc)
+        require(elapsed.total_seconds() == minutes * 60, f"Bad key: {base}")
+        shift = arr.astimezone(dep.tzinfo).utcoffset() - dep.utcoffset()
+        require(shift.total_seconds() == {"ordinary": 0, "spring": 3600, "autumn": -3600}[regime],
+                f"Wrong clock change: {base}")
+        day = {0: "that day", 1: "the next day"}[(arr.date() - dep.date()).days]
+        clean = (f"If I leave {start} at {clock(dep)} on {dep.day} {MONTHS[dep.month-1]} {dep.year} "
+                 f"and land in {end} at {clock(arr)} {day}, how long was my flight?\n")
+        typos = (clean.replace("leave", "leev").replace("Edinburgh", "Edinbrugh")
+                 .replace("Helsinki", "Helsnki").replace("land in", "landd in").replace("flight", "fligth"))
+        for spelling, prompt in [("clean", clean), ("typos", typos)]:
+            result[f"{base}-{spelling}"] = (prompt, minutes)
     # SHA-256 of the original protocol's UTF-8 prompts in case ID order, including newlines.
     prompts = "".join(result[k][0] for k in sorted(result))
     require(len(result) == 36 and hashlib.sha256(prompts.encode()).hexdigest() ==
@@ -142,11 +147,17 @@ def summary(rows):
 def verify(rows, reviews, write):
     from charts import render
 
-    svg = render(rows, MODELS, EFFORTS).encode()
-    figure = ROOT / "results.svg"
+    example = next(f for f in flights() if f.name == "spring-edinburgh-3")
+    directory = ROOT / "charts"
     if write:
-        figure.write_bytes(svg)
-    require(figure.read_bytes() == svg, "Stale results.svg. Run python3 bench.py --write")
+        directory.mkdir(exist_ok=True)
+    for name, svg in render(rows, reviews, MODELS, EFFORTS, example).items():
+        figure = directory / name
+        data = svg.encode()
+        if write:
+            figure.write_bytes(data)
+        require(figure.is_file() and figure.read_bytes() == data,
+                f"Missing or stale charts/{name}. Run python3 bench.py --write")
     misses = [r for r in rows if not r["correct"]]
     print(f"\nDecember: {len(rows):,} tool audits passed. {len(misses)} misses, "
           f"{sum(abs(r['expected'] - r['reported']) == 60 for r in misses)} off by one hour.")
@@ -167,7 +178,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("file", nargs="?", type=Path, help="score new JSONL instead of the archive")
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--write", action="store_true", help="regenerate results.svg")
+    mode.add_argument("--write", action="store_true", help="regenerate the README charts")
     mode.add_argument("--prompts", action="store_true", help="emit prompt-only JSONL")
     mode.add_argument("--csv", action="store_true", help="export per-answer grades including October reviews")
     args = parser.parse_args()
@@ -179,7 +190,7 @@ def main():
     if args.file and args.file.resolve() == ARCHIVE:
         args.file = None
     if args.file and args.write:
-        parser.error("Only the published results can update the chart")
+        parser.error("Only the published results can update the charts")
     if not args.file:
         data = ARCHIVE.read_bytes().replace(b"\r\n", b"\n")
         require(hashlib.sha256(data).hexdigest() ==

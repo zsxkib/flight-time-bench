@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="567" viewBox="0 0 880 567">
+<title>Accuracy by clock change across all tested efforts</title>
+<rect width="880" height="567" rx="16" fill="#f6f8fc"/>
+<g font-family="Arial, Helvetica, sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="32" y="41" fill="#112943" font-size="25" font-weight="700" text-anchor="start">Accuracy by clock change</text>
+<text x="848" y="40" fill="#4c6176" font-size="19" font-weight="400" text-anchor="end">All tested efforts combined</text>
+<text x="32" y="86" fill="#4c6176" font-size="19" font-weight="700" text-anchor="start">GPT model</text>
+<text x="303" y="86" fill="#4c6176" font-size="19" font-weight="700" text-anchor="middle">No change</text>
+<text x="523" y="86" fill="#4c6176" font-size="19" font-weight="700" text-anchor="middle">Spring</text>
+<text x="743" y="86" fill="#4c6176" font-size="19" font-weight="700" text-anchor="middle">Autumn</text>
+<text x="32" y="126" fill="#112943" font-size="20" font-weight="700" text-anchor="start">6.3 Astra</text>
+<rect x="198.00" y="101" width="210.00" height="36" fill="#00564e" rx="5"/>
+<text x="303" y="126" fill="white" font-size="20" font-weight="700" text-anchor="middle">100%</text>
+<rect x="418.00" y="101" width="210.00" height="36" fill="#007663" rx="5"/>
+<text x="523" y="126" fill="white" font-size="20" font-weight="700" text-anchor="middle">99%</text>
+<rect x="638.00" y="101" width="210.00" height="36" fill="#00564e" rx="5"/>
+<text x="743" y="126" fill="white" font-size="20" font-weight="700" text-anchor="middle">100%</text>
+<text x="32" y="168" fill="#112943" font-size="20" font-weight="700" text-anchor="start">6.2 Astra</text>
+<rect x="198.00" y="143" width="210.00" height="36" fill="#00564e" rx="5"/>
+<text x="303" y="168" fill="white" font-size="20" font-weight="700" text-anchor="middle">100%</text>
+<rect x="418.00" y="143" width="210.00" height="36" fill="#00564e" rx="5"/>
+<text x="523" y="168" fill="white" font-size="20" font-weight="700" text-anchor="middle">100%</text>
+<rect x="638.00" y="143" width="210.00" height="36" fill="#00564e" rx="5"/>
+<text x="743" y="168" fill="white" font-size="20" font-weight="700" text-anchor="middle">100%</text>
+<text x="32" y="210" fill="#112943" font-size="20" font-weight="700" text-anchor="start">6.2 Sol</text>
+<rect x="198.00" y="185" width="210.00" height="36" fill="#00564e" rx="5"/>
+<text x="303" y="210" fill="white" font-size="20" font-weight="700" text-anchor="middle">100%</text>
+<rect x="418.00" y="185" width="210.00" height="36" fill="#00564e" rx="5"/>
+<text x="523" y="210" fill="white" font-size="20" font-weight="700" text-anchor="middle">100%</text>
+<rect x="638.00" y="185" width="210.00" height="36" fill="#00564e" rx="5"/>
+<text x="743" y="210" fill="white" font-size="20" font-weight="700" text-anchor="middle">100%</text>
+<text x="32" y="252" fill="#112943" font-size="20" font-weight="700" text-anchor="start">6.1 Sol</text>
+<rect x="198.00" y="227" width="210.00" height="36" fill="#00564e" rx="5"/>
+<text x="303" y="252" fill="white" font-size="20" font-weight="700" text-anchor="middle">100%</text>
+<rect x="418.00" y="227" width="210.00" height="36" fill="#007663" rx="5"/>
+<text x="523" y="252" fill="white" font-size="20" font-weight="700" text-anchor="middle">99%</text>
+<rect x="638.00" y="227" width="210.00" height="36" fill="#00564e" rx="5"/>
+<text x="743" y="252" fill="white" font-size="20" font-weight="700" text-anchor="middle">100%</text>
+<text x="32" y="294" fill="#112943" font-size="20" font-weight="700" text-anchor="start">6.1 Terra</text>
+<rect x="198.00" y="269" width="210.00" height="36" fill="#007663" rx="5"/>
+<text x="303" y="294" fill="white" font-size="20" font-weight="700" text-anchor="middle">93%</text>
+<rect x="418.00" y="269" width="210.00" height="36" fill="#a8e1d0" rx="5"/>
+<text x="523" y="294" fill="#112943" font-size="20" font-weight="700" text-anchor="middle">85%</text>
+<rect x="638.00" y="269" width="210.00" height="36" fill="#a8e1d0" rx="5"/>
+<text x="743" y="294" fill="#112943" font-size="20" font-weight="700" text-anchor="middle">86%</text>
+<text x="32" y="336" fill="#112943" font-size="20" font-weight="700" text-anchor="start">6 Astra</text>
+<rect x="198.00" y="311" width="210.00" height="36" fill="#00564e" rx="5"/>
+<text x="303" y="336" fill="white" font-size="20" font-weight="700" text-anchor="middle">100%</text>
+<rect x="418.00" y="311" width="210.00" height="36" fill="#007663" rx="5"/>
+<text x="523" y="336" fill="white" font-size="20" font-weight="700" text-anchor="middle">99%</text>
+<rect x="638.00" y="311" width="210.00" height="36" fill="#00564e" rx="5"/>
+<text x="743" y="336" fill="white" font-size="20" font-weight="700" text-anchor="middle">100%</text>
+<text x="32" y="378" fill="#112943" font-size="20" font-weight="700" text-anchor="start">6 Sol</text>
+<rect x="198.00" y="353" width="210.00" height="36" fill="#00564e" rx="5"/>
+<text x="303" y="378" fill="white" font-size="20" font-weight="700" text-anchor="middle">100%</text>
+<rect x="418.00" y="353" width="210.00" height="36" fill="#007663" rx="5"/>
+<text x="523" y="378" fill="white" font-size="20" font-weight="700" text-anchor="middle">97%</text>
+<rect x="638.00" y="353" width="210.00" height="36" fill="#007663" rx="5"/>
+<text x="743" y="378" fill="white" font-size="20" font-weight="700" text-anchor="middle">97%</text>
+<text x="32" y="420" fill="#112943" font-size="20" font-weight="700" text-anchor="start">6 Luna</text>
+<rect x="198.00" y="395" width="210.00" height="36" fill="#d9eee7" rx="5"/>
+<text x="303" y="420" fill="#112943" font-size="20" font-weight="700" text-anchor="middle">74%</text>
+<rect x="418.00" y="395" width="210.00" height="36" fill="#fee0cb" rx="5"/>
+<text x="523" y="420" fill="#112943" font-size="20" font-weight="700" text-anchor="middle">44%</text>
+<rect x="638.00" y="395" width="210.00" height="36" fill="#fee0cb" rx="5"/>
+<text x="743" y="420" fill="#112943" font-size="20" font-weight="700" text-anchor="middle">43%</text>
+<text x="32" y="462" fill="#112943" font-size="20" font-weight="700" text-anchor="start">5.6 Sol</text>
+<rect x="198.00" y="437" width="210.00" height="36" fill="#00564e" rx="5"/>
+<text x="303" y="462" fill="white" font-size="20" font-weight="700" text-anchor="middle">100%</text>
+<rect x="418.00" y="437" width="210.00" height="36" fill="#00564e" rx="5"/>
+<text x="523" y="462" fill="white" font-size="20" font-weight="700" text-anchor="middle">100%</text>
+<rect x="638.00" y="437" width="210.00" height="36" fill="#00564e" rx="5"/>
+<text x="743" y="462" fill="white" font-size="20" font-weight="700" text-anchor="middle">100%</text>
+<text x="32" y="504" fill="#112943" font-size="20" font-weight="700" text-anchor="start">5.6 Terra</text>
+<rect x="198.00" y="479" width="210.00" height="36" fill="#007663" rx="5"/>
+<text x="303" y="504" fill="white" font-size="20" font-weight="700" text-anchor="middle">96%</text>
+<rect x="418.00" y="479" width="210.00" height="36" fill="#007663" rx="5"/>
+<text x="523" y="504" fill="white" font-size="20" font-weight="700" text-anchor="middle">96%</text>
+<rect x="638.00" y="479" width="210.00" height="36" fill="#a8e1d0" rx="5"/>
+<text x="743" y="504" fill="#112943" font-size="20" font-weight="700" text-anchor="middle">88%</text>
+<text x="32" y="546" fill="#112943" font-size="20" font-weight="700" text-anchor="start">5.6 Luna</text>
+<rect x="198.00" y="521" width="210.00" height="36" fill="#007663" rx="5"/>
+<text x="303" y="546" fill="white" font-size="20" font-weight="700" text-anchor="middle">96%</text>
+<rect x="418.00" y="521" width="210.00" height="36" fill="#fee0cb" rx="5"/>
+<text x="523" y="546" fill="#112943" font-size="20" font-weight="700" text-anchor="middle">42%</text>
+<rect x="638.00" y="521" width="210.00" height="36" fill="#d9eee7" rx="5"/>
+<text x="743" y="546" fill="#112943" font-size="20" font-weight="700" text-anchor="middle">71%</text>
+</g>
+</svg>
