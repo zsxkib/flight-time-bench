@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use Flight Time Bench, please cite it using the information below."
+title: Flight Time Bench
+authors:
+  - given-names: Sakib
+    family-names: Ahamed
+repository-code: "https://github.com/zsxkib/flight-time-bench"
+license: MIT
+date-released: 2026-12-11

@@ -6,6 +6,10 @@ from html import escape
 INK, MUTED, PAPER, TRACK = "#112943", "#4c6176", "#f6f8fc", "#dee6f1"
 BLUE, TEAL, RED = "#2859cc", "#007663", "#d62728"
 MINT = "#63ebc3"
+PLANE = (
+    'd="M32 0 Q30 -6 20 -6 H8 L-8 -30 H-16 L-9 -6 L-23 -5 L-30 -14 H-36 L-32 0 '
+    'L-36 14 H-30 L-23 5 L-9 6 L-16 30 H-8 L8 6 H20 Q30 6 32 0Z"'
+)
 DAYS = ("ordinary", "spring", "autumn")
 HEADINGS = ("No change", "Spring", "Autumn")
 
@@ -19,9 +23,10 @@ class Chart:
             '<g font-family="Arial, Helvetica, sans-serif" style="font-variant-numeric:tabular-nums">',
         ]
 
-    def text(self, x, y, value, size=20, color=INK, weight=400, anchor="start"):
+    def text(self, x, y, value, size=20, color=INK, weight=400, anchor="start", width=None):
+        fit = f' textLength="{width}" lengthAdjust="spacingAndGlyphs"' if width else ""
         self.parts.append(f'<text x="{x}" y="{y}" fill="{color}" font-size="{size}" '
-                          f'font-weight="{weight}" text-anchor="{anchor}">{escape(str(value))}</text>')
+                          f'font-weight="{weight}" text-anchor="{anchor}"{fit}>{escape(str(value))}</text>')
 
     def rect(self, x, y, width, height, fill=TRACK, radius=0):
         self.parts.append(f'<rect x="{x:.2f}" y="{y}" width="{width:.2f}" height="{height}" '
@@ -54,8 +59,7 @@ def flight(example):
         '<path d="M214 97 Q440 -19 666 97" fill="none" stroke="#90b6d9" stroke-width="2" stroke-dasharray="6 6"/>',
         f'<circle cx="214" cy="97" r="6" fill="{MINT}"/><circle cx="666" cy="97" r="6" fill="{MINT}"/>',
         f'<path transform="translate(440 39)" fill="{MINT}" stroke="{INK}" stroke-width="3" '
-        'd="M32 0 Q30 -6 20 -6 H8 L-8 -30 H-16 L-9 -6 L-23 -5 L-30 -14 H-36 L-32 0 '
-        'L-36 14 H-30 L-23 5 L-9 6 L-16 30 H-8 L8 6 H20 Q30 6 32 0Z"/>',
+        f'{PLANE}/>',
     ])
     c.text(440, 97, "Clocks jump forward", 21, RED, 700, "middle")
     c.text(440, 126, "at 01:00 UTC", 20, "#c2d2e5", 400, "middle")
@@ -78,6 +82,38 @@ def hits(group):
 
 def model_name(model):
     return model[4:].replace("-", " ").title()
+
+
+def card(group, efforts):
+    headline = "I land 4 minutes before I take off"
+    c = Chart(headline, 440)
+    c.text(36, 40, "flight-time-bench", 19, MUTED, 700)
+    c.parts.extend([
+        f'<path d="M663 39 Q750 14 837 39" fill="none" stroke="{BLUE}" stroke-width="2" stroke-dasharray="5 5"/>',
+        f'<path transform="translate(750 26.5) scale(.53)" fill="{BLUE}" stroke="{PAPER}" stroke-width="4" {PLANE}/>',
+        f'<circle cx="663" cy="39" r="4" fill="{BLUE}"/><circle cx="837" cy="39" r="4" fill="{BLUE}"/>',
+    ])
+    c.text(36, 104, headline, 52, INK, 700, width=800)
+    question = "Leave Helsinki 2:04 a.m., land Edinburgh 2:00 a.m., 26 October 2025, how long was my flight?"
+    c.text(36, 145, question, 19, width=800)
+    c.rect(36, 174, 808, 2)
+    c.text(36, 216, "GPT-6 Luna by reasoning effort", 25, INK, 700)
+    c.rect(632, 201, 15, 15, TEAL, 2)
+    c.text(655, 215, "Correct", 18, MUTED)
+    c.rect(764, 201, 15, 15, TRACK, 2)
+    c.text(787, 215, "Wrong", 18, MUTED)
+    for i, effort in enumerate(efforts):
+        subset = [r for r in group if r["effort"] == effort]
+        count = hits(subset)
+        x = 36 + 282*i
+        for k in range(len(subset)):
+            c.rect(x + k % 9 * 14, 245 + k // 9 * 14, 11, 11, TEAL if k < count else TRACK, 2)
+        c.text(x + 143, 285, effort.title(), 22, MUTED, 700)
+        c.text(x + 143, 329, f"{count}/{len(subset)}", 39, TEAL, 700)
+    c.rect(36, 380, 808, 2)
+    c.text(36, 417, "11 GPT models, 1,944 answers, no tools", 19, MUTED)
+    c.text(844, 417, "github.com/zsxkib/flight-time-bench", 19, BLUE, 700, "end")
+    return c.svg()
 
 
 def luna(group, efforts):
@@ -120,26 +156,6 @@ def errors(rows):
         width = 602 * count / max(values)
         c.rect(187, y, width, 25, color, 4)
         c.text(200 + width, y + 21, count, 24, color if color == RED else INK, 700)
-    return c.svg()
-
-
-def scores(groups, efforts):
-    c = Chart("Correct answers by reasoning effort", 104 + 42*len(groups))
-    c.text(32, 40, "Correct answers out of 72", 25, INK, 700)
-    c.text(848, 39, "—  Untested", 18, MUTED, 400, "end")
-    c.text(32, 84, "GPT model", 19, MUTED, 700)
-    for j, effort in enumerate(efforts):
-        c.text(198 + 226*j, 84, effort.title(), 19, MUTED, 700)
-    for i, (model, group) in enumerate(groups.items()):
-        y = 105 + 42*i
-        c.text(32, y + 15, model_name(model), 20, INK, 700)
-        for j, effort in enumerate(efforts):
-            x = 198 + 226*j
-            subset = [r for r in group if r["effort"] == effort]
-            if subset:
-                c.bar(x, y, 155, hits(subset), len(subset))
-            else:
-                c.text(x + 97, y + 15, "—", 20, MUTED, 400, "middle")
     return c.svg()
 
 
@@ -211,10 +227,10 @@ def search(groups, reviews):
 def render(rows, reviews, models, efforts, example):
     groups = {m: [r for r in rows if r["model"] == m] for m in models}
     return {
+        "card.svg": card(groups["gpt-6-luna"], efforts),
         "flight.svg": flight(example),
         "errors.svg": errors(rows),
         "luna.svg": luna(groups["gpt-6-luna"], efforts),
-        "scores.svg": scores(groups, efforts),
         "clocks.svg": clock_changes(groups),
         "typos.svg": spellings(rows),
         "search.svg": search(groups, reviews),
