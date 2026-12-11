@@ -11,13 +11,16 @@ import tempfile
 import time
 from pathlib import Path
 
-from bench import ALLOWED, EFFORTS, ROOT, SETTINGS, cases, grade, require, summary
+from bench import grade, summary
+from protocol import (ALLOWED, ARCHIVE, EFFORTS, ROOT, SETTINGS, cases, check_answer,
+                      require, schedule, trial_key)
 
 FEATURES = """code_mode collaboration_modes shell_tool unified_exec unified_exec_tty shell_snapshot
 view_image image_generation multi_agent apps plugins remote_plugin browser_use browser_use_external
 browser_use_full_cdp_access in_app_browser computer_use code_mode_host skill_search
 skill_mcp_dependency_install sleep_tool tool_suggest goals hooks worktrees workspace_dependencies
 memories""".split()
+TIMEOUT = 600
 SANDBOX = "/usr/bin/sandbox-exec"
 SOURCE = Path(os.environ.get("CODEX_HOME", Path.home() / ".codex")).expanduser().resolve()
 
@@ -60,7 +63,7 @@ def prepare(root, cli, effort):
         + f'(allow file-write* (subpath {json.dumps(str(root))}))\n'
         + "".join(f"(allow file-read* (subpath {json.dumps(str(p))}))\n" for p in readable))
     prefix = [SANDBOX, "-f", str(profile)]
-    for path, allowed in [(instructions, True), (ROOT / "answers.jsonl", False),
+    for path, allowed in [(instructions, True), (ARCHIVE, False),
                           (SOURCE / "models_cache.json", False), (Path(__file__).resolve(), False)]:
         require(path.is_file(), f"Missing sandbox fixture: {path}")
         probe = subprocess.run(prefix + ["/bin/cat", str(path)], capture_output=True)
@@ -103,7 +106,7 @@ def trial(key, prompt, cli):
                         "-c", f'model_reasoning_effort="{effort}"', "--output-last-message", str(answer_file), "-"]
         started = time.monotonic()
         result = subprocess.run(cmd, input=prompt, env=env, cwd=work, capture_output=True,
-                                text=True, timeout=600, check=True)
+                                text=True, timeout=TIMEOUT, check=True)
         seconds = round(time.monotonic() - started, 3)
         answer = answer_file.read_text(encoding="utf-8")
         return dict(model=model, effort=effort, case=case, repeat=repeat, prompt=prompt,
@@ -115,7 +118,7 @@ def external(key, prompt, program):
     model, effort, case, repeat = key
     started = time.monotonic()
     result = subprocess.run([str(program), model, effort], input=prompt, text=True,
-                            stdout=subprocess.PIPE, timeout=600, check=True)
+                            stdout=subprocess.PIPE, timeout=TIMEOUT, check=True)
     require(result.stdout.strip(), f"Empty answer: {key}")
     return dict(model=model, effort=effort, case=case, repeat=repeat, prompt=prompt,
                 seconds=round(time.monotonic() - started, 3), answer=result.stdout)
@@ -123,7 +126,7 @@ def external(key, prompt, program):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("model", help="model ID or 'all' for the 1,944-call matrix")
+    parser.add_argument("model", help="model ID or 'all' for the full December run")
     parser.add_argument("effort", nargs="?", choices=EFFORTS)
     parser.add_argument("--cli", default="codex", help="path to the Codex executable")
     parser.add_argument("--cli63", help="alternate executable for GPT-6.3")
@@ -142,7 +145,7 @@ def main():
         parser.error("Codex collection requires macOS sandbox-exec. Use --adapter on other platforms.")
     settings = SETTINGS if args.model == "all" else [(args.model, args.effort)]
     questions = cases()
-    todo = [(m, e, case, rep) for m, e in settings for case in questions for rep in (1, 2)]
+    todo = schedule(settings, questions)
     random.Random(202612111).shuffle(todo)
     folder = ROOT / "runs"
     folder.mkdir(exist_ok=True)
@@ -158,11 +161,10 @@ def main():
         if path.exists():
             for line in path.read_text(encoding="utf-8").splitlines():
                 r = json.loads(line)
-                require((r["model"], r["effort"]) == (m, e) and r["prompt"] == questions[r["case"]][0]
-                        and r["answer"].strip() and (args.adapter or
-                        ("agent_message" in r["items"] and set(r["items"]) <= ALLOWED)),
-                        f"Invalid prior result in {path}")
-                todo.remove((m, e, r["case"], r["repeat"]))
+                key = trial_key(r)
+                require(key[:2] == (m, e) and "prompt" in r, f"Invalid prior result in {path}")
+                check_answer(r, questions[r["case"]][0], audit=not args.adapter)
+                todo.remove(key)
 
     pool = concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs)
     try:

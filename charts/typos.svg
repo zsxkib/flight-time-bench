@@ -1,19 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="202" viewBox="0 0 880 202">
-<title>Clean prompts versus typos · paired outcomes</title>
-<rect width="880" height="202" rx="16" fill="#f6f8fc"/>
-<g font-family="Arial, Helvetica, sans-serif" style="font-variant-numeric:tabular-nums">
-<text x="32" y="42" fill="#112943" font-size="25" font-weight="700" text-anchor="start">972 pairs of answers</text>
-<rect x="32.00" y="65" width="721.14" height="35" fill="#007663" rx="0"/>
-<text x="32" y="145" fill="#007663" font-size="32" font-weight="700" text-anchor="start">859</text>
-<text x="32" y="176" fill="#112943" font-size="20" font-weight="400" text-anchor="start">Both right</text>
-<rect x="753.14" y="65" width="36.10" height="35" fill="#2859cc" rx="0"/>
-<text x="242" y="145" fill="#2859cc" font-size="32" font-weight="700" text-anchor="start">43</text>
-<text x="242" y="176" fill="#112943" font-size="20" font-weight="400" text-anchor="start">Clean only</text>
-<rect x="789.23" y="65" width="19.31" height="35" fill="#7844ac" rx="0"/>
-<text x="452" y="145" fill="#7844ac" font-size="32" font-weight="700" text-anchor="start">23</text>
-<text x="452" y="176" fill="#112943" font-size="20" font-weight="400" text-anchor="start">Typos only</text>
-<rect x="808.54" y="65" width="39.46" height="35" fill="#d62728" rx="0"/>
-<text x="662" y="145" fill="#d62728" font-size="32" font-weight="700" text-anchor="start">47</text>
-<text x="662" y="176" fill="#112943" font-size="20" font-weight="400" text-anchor="start">Both wrong</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="592" viewBox="0 0 800 370">
+<title>Did the typos matter? · 972 pairs of answers</title>
+<rect width="800" height="370" fill="#faf7ee"/>
+<g font-family="Baskerville, Georgia, Times New Roman, serif" style="font-variant-numeric:tabular-nums">
+<text x="36" y="64" fill="#14293e" font-size="42" text-anchor="start">Did the typos matter?</text>
+<text x="36" y="102" fill="#16543f" font-size="25" text-anchor="start" font-style="italic">972 pairs of answers</text>
+<rect x="36" y="124" width="728" height="1" fill="#14293e"/>
+<text x="36" y="174" fill="#14293e" font-size="25" text-anchor="start">Both right</text>
+<rect x="213" y="158" width="479" height="16" fill="#d7dbd3"/>
+<rect x="213" y="158" width="423.314" height="16" fill="#14293e"/>
+<text x="764" y="176" fill="#14293e" font-size="32" text-anchor="end">859</text>
+<text x="36" y="229" fill="#14293e" font-size="25" text-anchor="start">Clean only</text>
+<rect x="213" y="213" width="479" height="16" fill="#d7dbd3"/>
+<rect x="213" y="213" width="21.1903" height="16" fill="#16543f"/>
+<text x="764" y="231" fill="#16543f" font-size="32" text-anchor="end">43</text>
+<text x="36" y="284" fill="#14293e" font-size="25" text-anchor="start">Typos only</text>
+<rect x="213" y="268" width="479" height="16" fill="#d7dbd3"/>
+<rect x="213" y="268" width="11.3344" height="16" fill="#16543f"/>
+<text x="764" y="286" fill="#16543f" font-size="32" text-anchor="end">23</text>
+<text x="36" y="339" fill="#14293e" font-size="25" text-anchor="start">Both wrong</text>
+<rect x="213" y="323" width="479" height="16" fill="#d7dbd3"/>
+<rect x="213" y="323" width="23.1615" height="16" fill="#14293e"/>
+<text x="764" y="341" fill="#14293e" font-size="32" text-anchor="end">47</text>
 </g>
 </svg>

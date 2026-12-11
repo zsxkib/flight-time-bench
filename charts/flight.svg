@@ -1,26 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="332" viewBox="0 0 880 332">
-<title>Edinburgh to Helsinki on the night the clocks spring forward</title>
-<rect width="880" height="332" rx="16" fill="#112943"/>
-<g font-family="Arial, Helvetica, sans-serif" style="font-variant-numeric:tabular-nums">
-<text x="36" y="46" fill="white" font-size="24" font-weight="700" text-anchor="start">Edinburgh</text>
-<text x="36" y="104" fill="white" font-size="54" font-weight="700" text-anchor="start">22:52</text>
-<text x="36" y="138" fill="#c2d2e5" font-size="20" font-weight="400" text-anchor="start">28 March 2026</text>
-<text x="844" y="46" fill="white" font-size="24" font-weight="700" text-anchor="end">Helsinki</text>
-<text x="844" y="104" fill="white" font-size="54" font-weight="700" text-anchor="end">04:53</text>
-<text x="844" y="138" fill="#c2d2e5" font-size="20" font-weight="400" text-anchor="end">29 March 2026</text>
-<path d="M214 97 Q440 -19 666 97" fill="none" stroke="#90b6d9" stroke-width="2" stroke-dasharray="6 6"/>
-<circle cx="214" cy="97" r="6" fill="#63ebc3"/><circle cx="666" cy="97" r="6" fill="#63ebc3"/>
-<path transform="translate(440 39)" fill="#63ebc3" stroke="#112943" stroke-width="3" d="M32 0 Q30 -6 20 -6 H8 L-8 -30 H-16 L-9 -6 L-23 -5 L-30 -14 H-36 L-32 0 L-36 14 H-30 L-23 5 L-9 6 L-16 30 H-8 L8 6 H20 Q30 6 32 0Z"/>
-<text x="440" y="97" fill="#d62728" font-size="21" font-weight="700" text-anchor="middle">Clocks jump forward</text>
-<text x="440" y="126" fill="#c2d2e5" font-size="20" font-weight="400" text-anchor="middle">at 01:00 UTC</text>
-<rect x="36.00" y="168" width="808.00" height="1" fill="#38506a" rx="0"/>
-<text x="36" y="228" fill="white" font-size="22" font-weight="400" text-anchor="start">Subtract 2h</text>
-<rect x="210.00" y="201" width="466.00" height="36" fill="#d62728" rx="4"/>
-<rect x="210.00" y="201" width="350.00" height="36" fill="#637f9f" rx="4"/>
-<text x="618.0" y="226" fill="#112943" font-size="21" font-weight="700" text-anchor="middle">+1h</text>
-<text x="844" y="231" fill="#d62728" font-size="38" font-weight="700" text-anchor="end">4h 01m</text>
-<text x="36" y="294" fill="white" font-size="22" font-weight="400" text-anchor="start">Elapsed time</text>
-<rect x="210.00" y="267" width="350.00" height="36" fill="#63ebc3" rx="4"/>
-<text x="844" y="297" fill="#63ebc3" font-size="38" font-weight="700" text-anchor="end">3h 01m</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="728" viewBox="0 0 800 455">
+<title>Edinburgh to Helsinki · The clocks go forward at 01:00 UTC</title>
+<rect width="800" height="455" fill="#faf7ee"/>
+<g font-family="Baskerville, Georgia, Times New Roman, serif" style="font-variant-numeric:tabular-nums">
+<text x="36" y="64" fill="#14293e" font-size="42" text-anchor="start">Edinburgh to Helsinki</text>
+<text x="36" y="102" fill="#16543f" font-size="25" text-anchor="start" font-style="italic">The clocks go forward at 01:00 UTC</text>
+<rect x="36" y="124" width="728" height="1" fill="#14293e"/>
+<text x="36" y="166" fill="#14293e" font-size="32" text-anchor="start">Edinburgh</text>
+<text x="36" y="201" fill="#46565e" font-size="25" text-anchor="start">28 March 2026</text>
+<text x="36" y="252" fill="#14293e" font-size="46" text-anchor="start">22:52</text>
+<text x="36" y="303" fill="#16543f" font-size="46" text-anchor="start">22:52</text>
+<text x="764" y="166" fill="#14293e" font-size="32" text-anchor="end">Helsinki</text>
+<text x="764" y="201" fill="#46565e" font-size="25" text-anchor="end">29 March 2026</text>
+<text x="764" y="252" fill="#14293e" font-size="46" text-anchor="end">04:53</text>
+<text x="764" y="303" fill="#16543f" font-size="46" text-anchor="end">01:53</text>
+<text x="400" y="247" fill="#46565e" font-size="25" text-anchor="middle">Local time</text>
+<text x="400" y="298" fill="#16543f" font-size="25" text-anchor="middle">UTC</text>
+<rect x="36" y="326" width="728" height="1" fill="#a4ada5"/>
+<text x="36" y="373" fill="#14293e" font-size="25" text-anchor="start">Subtract 2h</text>
+<rect x="220" y="351" width="380" height="26" fill="#d7dbd3"/>
+<rect x="220" y="351" width="285.394" height="26" fill="#14293e"/>
+<text x="552.6970954356847" y="372" fill="#14293e" font-size="21" text-anchor="middle">+1h</text>
+<text x="764" y="374" fill="#14293e" font-size="32" text-anchor="end">4h 01m</text>
+<text x="36" y="425" fill="#14293e" font-size="25" text-anchor="start">Elapsed time</text>
+<rect x="220" y="403" width="285.394" height="26" fill="#16543f"/>
+<text x="764" y="426" fill="#16543f" font-size="32" text-anchor="end">3h 01m</text>
 </g>
 </svg>

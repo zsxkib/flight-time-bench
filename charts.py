@@ -1,182 +1,175 @@
-"""Standalone README figures drawn from the verified flight and graded answers."""
+"""Standalone SVG figures for the verified flight results."""
 from collections import Counter, defaultdict
 from datetime import timezone
 from html import escape
 
-INK, MUTED, PAPER, TRACK = "#112943", "#4c6176", "#f6f8fc", "#dee6f1"
-BLUE, TEAL, RED = "#2859cc", "#007663", "#d62728"
-MINT = "#63ebc3"
-PLANE = (
-    'd="M32 0 Q30 -6 20 -6 H8 L-8 -30 H-16 L-9 -6 L-23 -5 L-30 -14 H-36 L-32 0 '
-    'L-36 14 H-30 L-23 5 L-9 6 L-16 30 H-8 L8 6 H20 Q30 6 32 0Z"'
-)
-DAYS = ("ordinary", "spring", "autumn")
-HEADINGS = ("No change", "Spring", "Autumn")
+from protocol import CLEAN, CLOCK_SHIFTS, EFFORTS, FOCUS, LOW, ORDINARY, TYPOS, date_label, model_name
+
+PAPER, INK, GREEN = "#faf7ee", "#14293e", "#16543f"
+MUTED, RULE, TRACK = "#46565e", "#a4ada5", "#d7dbd3"
+SERIF = "Baskerville, Georgia, Times New Roman, serif"
+TITLE, DISPLAY, NUMBER, LABEL, SMALL = 42, 46, 32, 25, 21
+WIDTH, LEFT, OUTPUT_WIDTH = 800, 36, 1280
+RIGHT = WIDTH - LEFT
+SPAN = RIGHT - LEFT
+ROW, BAR, VALUE_SPACE = 55, 16, 72
+DAYS = ["No change" if day == ORDINARY else day.title() for day in CLOCK_SHIFTS]
 
 
 class Chart:
-    def __init__(self, title, height, background=PAPER):
+    def __init__(self, title, subtitle, height):
         self.parts = [
-            f'<svg xmlns="http://www.w3.org/2000/svg" width="880" height="{height}" viewBox="0 0 880 {height}">',
-            f'<title>{escape(title)}</title>',
-            f'<rect width="880" height="{height}" rx="16" fill="{background}"/>',
-            '<g font-family="Arial, Helvetica, sans-serif" style="font-variant-numeric:tabular-nums">',
+            f'<svg xmlns="http://www.w3.org/2000/svg" width="{OUTPUT_WIDTH}" height="{height * OUTPUT_WIDTH // WIDTH}" '
+            f'viewBox="0 0 {WIDTH} {height}">',
+            f'<title>{escape(title)} · {escape(subtitle)}</title>',
+            f'<rect width="{WIDTH}" height="{height}" fill="{PAPER}"/>',
+            f'<g font-family="{SERIF}" style="font-variant-numeric:tabular-nums">',
         ]
+        self.text(LEFT, 64, title, TITLE)
+        self.text(LEFT, 102, subtitle, LABEL, GREEN, italic=True)
+        self.rule(124, INK)
 
-    def text(self, x, y, value, size=20, color=INK, weight=400, anchor="start", width=None):
-        fit = f' textLength="{width}" lengthAdjust="spacingAndGlyphs"' if width else ""
+    def text(self, x, y, value, size=NUMBER, color=INK, anchor="start", italic=False):
+        style = ' font-style="italic"' if italic else ""
         self.parts.append(f'<text x="{x}" y="{y}" fill="{color}" font-size="{size}" '
-                          f'font-weight="{weight}" text-anchor="{anchor}"{fit}>{escape(str(value))}</text>')
+                          f'text-anchor="{anchor}"{style}>{escape(str(value))}</text>')
 
-    def rect(self, x, y, width, height, fill=TRACK, radius=0):
-        self.parts.append(f'<rect x="{x:.2f}" y="{y}" width="{width:.2f}" height="{height}" '
-                          f'fill="{fill}" rx="{radius}"/>')
+    def rect(self, x, y, width, height, fill):
+        self.parts.append(f'<rect x="{x:g}" y="{y:g}" width="{width:g}" height="{height:g}" fill="{fill}"/>')
 
-    def bar(self, x, y, width, hits, total, color=BLUE):
-        self.rect(x, y, width, 16, TRACK, 3)
-        self.rect(x, y, width * hits / total, 16, color, 3)
-        self.text(x + width + 40, y + 15, hits, 21, INK, 700, "end")
+    def rule(self, y, color=RULE):
+        self.rect(LEFT, y, SPAN, 1, color)
+
+    def bar(self, x, y, right, count, total, color):
+        width = right - x - VALUE_SPACE
+        self.rect(x, y - BAR, width, BAR, TRACK)
+        self.rect(x, y - BAR, width * count / total, BAR, color)
+        self.text(right, y + 2, count, NUMBER, color, "end")
+
+    def grid(self, x, y, rows, columns, pitch):
+        count = hits(rows)
+        for k in range(len(rows)):
+            self.rect(x + k % columns * pitch, y + k // columns * pitch,
+                      pitch - 2, pitch - 2, GREEN if k < count else TRACK)
 
     def svg(self):
         return "\n".join(self.parts + ["</g>", "</svg>", ""])
 
 
+def hits(rows):
+    return sum(r["correct"] for r in rows)
+
+
+def card(groups, scores, example):
+    dep, arr = example.departure, example.arrival
+    minutes = (dep.hour - arr.hour) * 60 + dep.minute - arr.minute
+    c = Chart(f"I land {minutes} minutes before I take off",
+              f"{example.origin} {dep:%H:%M} to {example.destination} {arr:%H:%M} · {date_label(dep)}", WIDTH // 2)
+    c.text(LEFT, 170, model_name(FOCUS))
+    c.text(RIGHT, 169, "Correct answers by reasoning effort", LABEL, MUTED, "end")
+    for i, (effort, subset) in enumerate(scores.items()):
+        x = LEFT + i * (SPAN + 28) // len(scores)
+        c.grid(x, 202, subset, 9, 11)
+        c.text(x + 112, 224, effort.title(), LABEL)
+        c.text(x + 112, 277, f"{hits(subset)}/{len(subset)}", DISPLAY, GREEN)
+    c.rule(325)
+    total = sum(map(len, groups.values()))
+    c.text(LEFT, 367, f"{len(groups)} GPT models, {total:,} answers, no tools", SMALL, MUTED)
+    c.text(RIGHT, 367, "github.com/zsxkib/flight-time-bench", SMALL, GREEN, "end")
+    return c.svg()
+
+
 def flight(example):
-    def duration(delta):
-        hours, minutes = divmod(int(delta.total_seconds() / 60), 60)
-        return f"{hours}h {minutes:02d}m"
+    def duration(minutes):
+        return f"{minutes // 60}h {minutes % 60:02d}m"
 
     dep, arr = example.departure, example.arrival
     # Same-zone subtraction compares wall times, so the skipped hour still counts.
-    apparent = arr.astimezone(dep.tzinfo) - dep
-    elapsed = arr.astimezone(timezone.utc) - dep.astimezone(timezone.utc)
-    c = Chart("Edinburgh to Helsinki on the night the clocks spring forward", 332, INK)
-    for x, city, dt, side in [(36, example.origin, dep, "start"), (844, example.destination, arr, "end")]:
-        c.text(x, 46, city, 24, "white", 700, side)
-        c.text(x, 104, dt.strftime("%H:%M"), 54, "white", 700, side)
-        c.text(x, 138, f"{dt.day} March {dt.year}", 20, "#c2d2e5", 400, side)
-    c.parts.extend([
-        '<path d="M214 97 Q440 -19 666 97" fill="none" stroke="#90b6d9" stroke-width="2" stroke-dasharray="6 6"/>',
-        f'<circle cx="214" cy="97" r="6" fill="{MINT}"/><circle cx="666" cy="97" r="6" fill="{MINT}"/>',
-        f'<path transform="translate(440 39)" fill="{MINT}" stroke="{INK}" stroke-width="3" '
-        f'{PLANE}/>',
-    ])
-    c.text(440, 97, "Clocks jump forward", 21, RED, 700, "middle")
-    c.text(440, 126, "at 01:00 UTC", 20, "#c2d2e5", 400, "middle")
-    c.rect(36, 168, 808, 1, "#38506a")
-    width = round(466 * elapsed / apparent)
-    c.text(36, 228, "Subtract 2h", 22, "white")
-    c.rect(210, 201, 466, 36, RED, 4)
-    c.rect(210, 201, width, 36, "#637f9f", 4)
-    c.text(210 + (466 + width) / 2, 226, "+1h", 21, INK, 700, "middle")
-    c.text(844, 231, duration(apparent), 38, RED, 700, "end")
-    c.text(36, 294, "Elapsed time", 22, "white")
-    c.rect(210, 267, width, 36, MINT, 4)
-    c.text(844, 297, duration(elapsed), 38, MINT, 700, "end")
+    apparent = int((arr.astimezone(dep.tzinfo) - dep).total_seconds() / 60)
+    elapsed = example.minutes
+    c = Chart(f"{example.origin} to {example.destination}", "The clocks go forward at 01:00 UTC", 455)
+    for x, city, dt, side in [(LEFT, example.origin, dep, "start"), (RIGHT, example.destination, arr, "end")]:
+        c.text(x, 166, city, NUMBER, INK, side)
+        c.text(x, 201, date_label(dt), LABEL, MUTED, side)
+        c.text(x, 252, dt.strftime("%H:%M"), DISPLAY, INK, side)
+        c.text(x, 303, dt.astimezone(timezone.utc).strftime("%H:%M"), DISPLAY, GREEN, side)
+    c.text(WIDTH // 2, 247, "Local time", LABEL, MUTED, "middle")
+    c.text(WIDTH // 2, 298, "UTC", LABEL, GREEN, "middle")
+    c.rule(326)
+    x, length = 220, 380
+    width = length * elapsed / apparent
+    c.text(LEFT, 373, "Subtract 2h", LABEL)
+    c.rect(x, 351, length, 26, TRACK)
+    c.rect(x, 351, width, 26, INK)
+    c.text(x + (length + width) / 2, 372, "+1h", SMALL, INK, "middle")
+    c.text(RIGHT, 374, duration(apparent), NUMBER, INK, "end")
+    c.text(LEFT, 425, "Elapsed time", LABEL)
+    c.rect(x, 403, width, 26, GREEN)
+    c.text(RIGHT, 426, duration(elapsed), NUMBER, GREEN, "end")
     return c.svg()
 
 
-def hits(group):
-    return sum(r["correct"] for r in group)
+def by_day(rows):
+    for day in CLOCK_SHIFTS:
+        yield [r for r in rows if r["case"].startswith(day)]
 
 
-def model_name(model):
-    return model[4:].replace("-", " ").title()
+def headings(c, label, centres):
+    c.text(LEFT, 166, label, LABEL, MUTED)
+    for day, x in zip(DAYS, centres):
+        c.text(x, 166, day, LABEL, MUTED, "middle")
 
 
-def card(group, efforts):
-    headline = "I land 4 minutes before I take off"
-    c = Chart(headline, 440)
-    c.text(36, 40, "flight-time-bench", 19, MUTED, 700)
-    c.parts.extend([
-        f'<path d="M663 39 Q750 14 837 39" fill="none" stroke="{BLUE}" stroke-width="2" stroke-dasharray="5 5"/>',
-        f'<path transform="translate(750 26.5) scale(.53)" fill="{BLUE}" stroke="{PAPER}" stroke-width="4" {PLANE}/>',
-        f'<circle cx="663" cy="39" r="4" fill="{BLUE}"/><circle cx="837" cy="39" r="4" fill="{BLUE}"/>',
-    ])
-    c.text(36, 104, headline, 52, INK, 700, width=800)
-    question = "Leave Helsinki 2:04 a.m., land Edinburgh 2:00 a.m., 26 October 2025, how long was my flight?"
-    c.text(36, 145, question, 19, width=800)
-    c.rect(36, 174, 808, 2)
-    c.text(36, 216, "GPT-6 Luna by reasoning effort", 25, INK, 700)
-    c.rect(632, 201, 15, 15, TEAL, 2)
-    c.text(655, 215, "Correct", 18, MUTED)
-    c.rect(764, 201, 15, 15, TRACK, 2)
-    c.text(787, 215, "Wrong", 18, MUTED)
-    for i, effort in enumerate(efforts):
-        subset = [r for r in group if r["effort"] == effort]
-        count = hits(subset)
-        x = 36 + 282*i
-        for k in range(len(subset)):
-            c.rect(x + k % 9 * 14, 245 + k // 9 * 14, 11, 11, TEAL if k < count else TRACK, 2)
-        c.text(x + 143, 285, effort.title(), 22, MUTED, 700)
-        c.text(x + 143, 329, f"{count}/{len(subset)}", 39, TEAL, 700)
-    c.rect(36, 380, 808, 2)
-    c.text(36, 417, "11 GPT models, 1,944 answers, no tools", 19, MUTED)
-    c.text(844, 417, "github.com/zsxkib/flight-time-bench", 19, BLUE, 700, "end")
+def luna(scores):
+    total = len(scores[LOW]) // len(DAYS)
+    c = Chart(model_name(FOCUS), f"Correct answers by effort · {total} answers per group", 440)
+    centres = [225, 395, 565]
+    headings(c, "Effort", centres)
+    c.text(RIGHT, 166, "Total", LABEL, MUTED, "end")
+    for i, (effort, subset) in enumerate(scores.items()):
+        y = 230 + 80 * i
+        c.rule(y - 47)
+        c.text(LEFT, y, effort.title(), LABEL)
+        c.text(RIGHT, y, f"{hits(subset)}/{len(subset)}", NUMBER, GREEN, "end")
+        for x, group in zip(centres, by_day(subset)):
+            c.grid(x - 72, y - 28, group, 8, 13)
+            c.text(x + 72, y, hits(group), NUMBER, INK, "end")
     return c.svg()
 
 
-def luna(group, efforts):
-    c = Chart("GPT-6 Luna · correct answers by effort and clock change", 348)
-    c.text(32, 42, "GPT-6 Luna", 26, INK, 700)
-    c.text(202, 41, "24 answers per group", 19, MUTED)
-    c.rect(630, 26, 16, 16, TEAL, 2)
-    c.text(655, 41, "Correct", 19, MUTED)
-    c.rect(763, 26, 16, 16, TRACK, 2)
-    c.text(788, 41, "Wrong", 19, MUTED)
-    c.text(32, 91, "Effort", 19, MUTED, 700)
-    c.text(848, 91, "Correct", 19, MUTED, 700, "end")
-    for j, heading in enumerate(HEADINGS):
-        c.text(224 + 198*j, 91, heading, 19, MUTED, 700, "middle")
-    for i, effort in enumerate(efforts):
-        subset = [r for r in group if r["effort"] == effort]
-        y = 112 + 76*i
-        c.text(32, y + 32, effort.title(), 21, INK, 700)
-        c.text(848, y + 34, f"{hits(subset)}/{len(subset)}", 30, TEAL, 700, "end")
-        for j, day in enumerate(DAYS):
-            count = hits([r for r in subset if r["case"].startswith(day)])
-            x = 151 + 198*j
-            for k in range(24):
-                c.rect(x + k % 8 * 16, y + k // 8 * 16, 13, 13, TEAL if k < count else TRACK, 2)
-            c.text(x + 161, y + 30, count, 20, INK, 700, "end")
+def breakdown(title, subtitle, categories):
+    total = sum(count for _, count, _ in categories)
+    c = Chart(title, f"{total} {subtitle}", 150 + ROW * len(categories))
+    for i, (label, count, color) in enumerate(categories):
+        y = 174 + ROW * i
+        c.text(LEFT, y, label, LABEL)
+        c.bar(213, y, RIGHT, count, total, color)
     return c.svg()
 
 
 def errors(rows):
     counts = Counter(r["reported"] - r["expected"] for r in rows if not r["correct"])
-    deltas = [-120, -60, 60, 120]
-    values = [counts[d] for d in deltas] + [sum(n for d, n in counts.items() if d not in deltas)]
-    c = Chart("Reported duration minus actual duration, in hours", 302)
-    c.text(32, 44, "Reported time − actual time", 25, INK, 700)
-    c.text(848, 43, f"{sum(values)} wrong answers", 20, MUTED, 400, "end")
-    for i, (name, count) in enumerate(zip(["2h too short", "1h too short", "1h too long", "2h too long", "Other"], values)):
-        y = 76 + 45*i
-        color = RED if i in (1, 2) else "#7489a3"
-        c.text(32, y + 20, name, 21, INK, 700)
-        width = 602 * count / max(values)
-        c.rect(187, y, width, 25, color, 4)
-        c.text(200 + width, y + 21, count, 24, color if color == RED else INK, 700)
-    return c.svg()
+    categories = []
+    for hours in (-2, -1, 1, 2):
+        label = f"{abs(hours)}h too " + ("short" if hours < 0 else "long")
+        categories.append((label, counts.pop(hours * 60, 0), GREEN if abs(hours) == 1 else INK))
+    categories.append(("Other", sum(counts.values()), INK))
+    return breakdown("How far out were they?", "wrong answers", categories)
 
 
 def clock_changes(groups):
-    c = Chart("Accuracy by clock change across all tested efforts", 105 + 42*len(groups))
-    c.text(32, 41, "Accuracy by clock change", 25, INK, 700)
-    c.text(848, 40, "All tested efforts combined", 19, MUTED, 400, "end")
-    c.text(32, 86, "GPT model", 19, MUTED, 700)
-    for j, heading in enumerate(HEADINGS):
-        c.text(303 + 220*j, 86, heading, 19, MUTED, 700, "middle")
+    c = Chart("Accuracy by clock change", "All tested effort levels combined", 210 + ROW * len(groups))
+    centres = [300, 485, 670]
+    headings(c, "GPT model", centres)
     for i, (model, group) in enumerate(groups.items()):
-        y = 101 + 42*i
-        c.text(32, y + 25, model_name(model), 20, INK, 700)
-        for j, day in enumerate(DAYS):
-            subset = [r for r in group if r["case"].startswith(day)]
+        y = 224 + ROW * i
+        c.rule(y - 41)
+        c.text(LEFT, y, model_name(model, short=True), LABEL)
+        for x, subset in zip(centres, by_day(group)):
             score = hits(subset) / len(subset)
-            shade = ("#00564e" if score == 1 else TEAL if score >= .9 else
-                     "#a8e1d0" if score >= .75 else "#d9eee7" if score >= .5 else "#fee0cb")
-            x = 198 + 220*j
-            c.rect(x, y, 210, 36, shade, 5)
-            c.text(x + 105, y + 25, f"{score:.0%}", 20, "white" if score >= .9 else INK, 700, "middle")
+            c.rect(x - 73, y - BAR, 70, BAR, TRACK)
+            c.rect(x - 73, y - BAR, 70 * score, BAR, GREEN)
+            c.text(x + 74, y, f"{score:.0%}", LABEL, INK, "end")
     return c.svg()
 
 
@@ -185,53 +178,44 @@ def spellings(rows):
     for r in rows:
         base, spelling = r["case"].rsplit("-", 1)
         pairs[r["model"], r["effort"], base, r["repeat"]][spelling] = r["correct"]
-    paired = Counter((v["clean"], v["typos"]) for v in pairs.values())
-    c = Chart("Clean prompts versus typos · paired outcomes", 202)
-    c.text(32, 42, f"{len(pairs)} pairs of answers", 25, INK, 700)
-    outcomes = [("Both right", (1, 1), TEAL), ("Clean only", (1, 0), BLUE),
-                ("Typos only", (0, 1), "#7844ac"), ("Both wrong", (0, 0), RED)]
-    left = 32
-    for i, (label, key, color) in enumerate(outcomes):
-        count = paired[key]
-        width = 816 * count / len(pairs)
-        c.rect(left, 65, width, 35, color)
-        left += width
-        x = 32 + 210*i
-        c.text(x, 145, count, 32, color, 700)
-        c.text(x, 176, label, 20, INK)
+    paired = Counter((v[CLEAN], v[TYPOS]) for v in pairs.values())
+    return breakdown("Did the typos matter?", "pairs of answers", [
+        ("Both right", paired[True, True], INK),
+        ("Clean only", paired[True, False], GREEN),
+        ("Typos only", paired[False, True], GREEN),
+        ("Both wrong", paired[False, False], INK),
+    ])
+
+
+def search(groups, reviewed):
+    total = len(next(iter(reviewed.values())))
+    c = Chart("With and without web search", f"{LOW.title()} effort · correct out of {total}", 245 + ROW * len(reviewed))
+    c.text(LEFT, 198, "GPT model", LABEL, MUTED)
+    left, right = 208, 507
+    column_width = RIGHT - right
+    for x, title, detail, color in [(left, "Search available", "October · human review", INK),
+                                    (right, "No tools", "December · script", GREEN)]:
+        c.text(x, 165, title, LABEL, color)
+        c.text(x, 198, detail, SMALL, MUTED)
+    for i, (model, october) in enumerate(reviewed.items()):
+        y = 260 + ROW * i
+        december = [r for r in groups[model] if r["effort"] == LOW]
+        c.rule(y - 41)
+        c.text(LEFT, y, model_name(model, short=True), LABEL)
+        c.bar(left, y, left + column_width, sum(r["review_correct"] for r in october), total, INK)
+        c.bar(right, y, RIGHT, hits(december), total, GREEN)
     return c.svg()
 
 
-def search(groups, reviews):
-    c = Chart("Low effort · web search available in October versus no tools in December", 453)
-    c.text(32, 42, "Low effort · correct out of 72", 25, INK, 700)
-    c.text(32, 103, "GPT model", 19, MUTED, 700)
-    c.text(205, 80, "Search available", 20, BLUE, 700)
-    c.text(205, 105, "October · human review", 17, MUTED)
-    c.text(536, 80, "No tools", 20, TEAL, 700)
-    c.text(536, 105, "December · automatic grading", 17, MUTED)
-    reviewed = defaultdict(list)
-    for r in reviews:
-        reviewed[r["model"]].append(r)
-    shared = [m for m in groups if m in reviewed]
-    for i, model in enumerate(shared):
-        y = 135 + 45*i
-        october = reviewed[model]
-        december = [r for r in groups[model] if r["effort"] == "low"]
-        c.text(32, y + 15, model_name(model), 20, INK, 700)
-        c.bar(205, y, 260, sum(r["review_correct"] for r in october), len(october))
-        c.bar(536, y, 260, hits(december), len(december), TEAL)
-    return c.svg()
-
-
-def render(rows, reviews, models, efforts, example):
-    groups = {m: [r for r in rows if r["model"] == m] for m in models}
+def render(groups, october, flights):
+    rows = [r for group in groups.values() for r in group]
+    scores = {e: [r for r in groups[FOCUS] if r["effort"] == e] for e in EFFORTS}
     return {
-        "card.svg": card(groups["gpt-6-luna"], efforts),
-        "flight.svg": flight(example),
+        "card.svg": card(groups, scores, flights["autumn-helsinki-2"]),
+        "flight.svg": flight(flights["spring-edinburgh-3"]),
         "errors.svg": errors(rows),
-        "luna.svg": luna(groups["gpt-6-luna"], efforts),
+        "luna.svg": luna(scores),
         "clocks.svg": clock_changes(groups),
         "typos.svg": spellings(rows),
-        "search.svg": search(groups, reviews),
+        "search.svg": search(groups, october),
     }

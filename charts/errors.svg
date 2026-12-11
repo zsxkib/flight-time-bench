@@ -1,23 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="302" viewBox="0 0 880 302">
-<title>Reported duration minus actual duration, in hours</title>
-<rect width="880" height="302" rx="16" fill="#f6f8fc"/>
-<g font-family="Arial, Helvetica, sans-serif" style="font-variant-numeric:tabular-nums">
-<text x="32" y="44" fill="#112943" font-size="25" font-weight="700" text-anchor="start">Reported time − actual time</text>
-<text x="848" y="43" fill="#4c6176" font-size="20" font-weight="400" text-anchor="end">160 wrong answers</text>
-<text x="32" y="96" fill="#112943" font-size="21" font-weight="700" text-anchor="start">2h too short</text>
-<rect x="187.00" y="76" width="73.22" height="25" fill="#7489a3" rx="4"/>
-<text x="273.2162162162162" y="97" fill="#112943" font-size="24" font-weight="700" text-anchor="start">9</text>
-<text x="32" y="141" fill="#112943" font-size="21" font-weight="700" text-anchor="start">1h too short</text>
-<rect x="187.00" y="121" width="325.41" height="25" fill="#d62728" rx="4"/>
-<text x="525.4054054054054" y="142" fill="#d62728" font-size="24" font-weight="700" text-anchor="start">40</text>
-<text x="32" y="186" fill="#112943" font-size="21" font-weight="700" text-anchor="start">1h too long</text>
-<rect x="187.00" y="166" width="602.00" height="25" fill="#d62728" rx="4"/>
-<text x="802.0" y="187" fill="#d62728" font-size="24" font-weight="700" text-anchor="start">74</text>
-<text x="32" y="231" fill="#112943" font-size="21" font-weight="700" text-anchor="start">2h too long</text>
-<rect x="187.00" y="211" width="235.92" height="25" fill="#7489a3" rx="4"/>
-<text x="435.9189189189189" y="232" fill="#112943" font-size="24" font-weight="700" text-anchor="start">29</text>
-<text x="32" y="276" fill="#112943" font-size="21" font-weight="700" text-anchor="start">Other</text>
-<rect x="187.00" y="256" width="65.08" height="25" fill="#7489a3" rx="4"/>
-<text x="265.0810810810811" y="277" fill="#112943" font-size="24" font-weight="700" text-anchor="start">8</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="680" viewBox="0 0 800 425">
+<title>How far out were they? · 160 wrong answers</title>
+<rect width="800" height="425" fill="#faf7ee"/>
+<g font-family="Baskerville, Georgia, Times New Roman, serif" style="font-variant-numeric:tabular-nums">
+<text x="36" y="64" fill="#14293e" font-size="42" text-anchor="start">How far out were they?</text>
+<text x="36" y="102" fill="#16543f" font-size="25" text-anchor="start" font-style="italic">160 wrong answers</text>
+<rect x="36" y="124" width="728" height="1" fill="#14293e"/>
+<text x="36" y="174" fill="#14293e" font-size="25" text-anchor="start">2h too short</text>
+<rect x="213" y="158" width="479" height="16" fill="#d7dbd3"/>
+<rect x="213" y="158" width="26.9438" height="16" fill="#14293e"/>
+<text x="764" y="176" fill="#14293e" font-size="32" text-anchor="end">9</text>
+<text x="36" y="229" fill="#14293e" font-size="25" text-anchor="start">1h too short</text>
+<rect x="213" y="213" width="479" height="16" fill="#d7dbd3"/>
+<rect x="213" y="213" width="119.75" height="16" fill="#16543f"/>
+<text x="764" y="231" fill="#16543f" font-size="32" text-anchor="end">40</text>
+<text x="36" y="284" fill="#14293e" font-size="25" text-anchor="start">1h too long</text>
+<rect x="213" y="268" width="479" height="16" fill="#d7dbd3"/>
+<rect x="213" y="268" width="221.537" height="16" fill="#16543f"/>
+<text x="764" y="286" fill="#16543f" font-size="32" text-anchor="end">74</text>
+<text x="36" y="339" fill="#14293e" font-size="25" text-anchor="start">2h too long</text>
+<rect x="213" y="323" width="479" height="16" fill="#d7dbd3"/>
+<rect x="213" y="323" width="86.8187" height="16" fill="#14293e"/>
+<text x="764" y="341" fill="#14293e" font-size="32" text-anchor="end">29</text>
+<text x="36" y="394" fill="#14293e" font-size="25" text-anchor="start">Other</text>
+<rect x="213" y="378" width="479" height="16" fill="#d7dbd3"/>
+<rect x="213" y="378" width="23.95" height="16" fill="#14293e"/>
+<text x="764" y="396" fill="#14293e" font-size="32" text-anchor="end">8</text>
 </g>
 </svg>
