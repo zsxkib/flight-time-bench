@@ -8,7 +8,7 @@ def render(rows, models, efforts):
     blue, teal, orange = "#2858bb", "#007565", "#c04b29"
     svg = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 830" width="1080" height="830">',
            '<title>Flight time bench · December 2026 · No tools</title>',
-           '<rect width="1080" height="830" fill="#fbfcfe" rx="16"/>',
+           '<rect width="1080" height="830" fill="#ffffff" rx="16"/>',
            '<g font-family="Arial, Helvetica, sans-serif" style="font-variant-numeric:tabular-nums">']
 
     def label(x, y, text, size=17, color=ink, weight=400, anchor="start"):
@@ -34,16 +34,17 @@ def render(rows, models, efforts):
         if not r["correct"]:
             errors[r["reported"] - r["expected"]] += 1
 
-    label(30, 42, "Correct out of 72", 24, weight=700)
-    label(728, 42, "Accuracy by day", 24, weight=700)
-    label(30, 68, "Each bar covers 18 flights × 2 spellings × 2 repeats.", 16, muted)
-    label(728, 68, "All tested efforts pooled per model.", 16, muted)
-    label(30, 109, "Model", 17, muted, 600)
+    label(30, 42, "Correct answers by reasoning effort", 24, weight=700)
+    label(728, 42, "Accuracy by clock change", 24, weight=700)
+    label(30, 68, "Out of 72 per bar (18 flights × 2 spellings × 2 repeats).", 16, muted)
+    label(728, 68, "All tested efforts combined per model.", 16, muted)
+    label(30, 109, "GPT model", 17, muted, 600)
     for j, effort in enumerate(efforts):
         label(186 + j*178, 109, effort.title(), 17, muted, 600)
     days = ("ordinary", "spring", "autumn")
-    for j, day in enumerate(days):
-        label(776 + j*108, 109, day.title(), 17, muted, 600, "middle")
+    headings = ("No shift", "Spring", "Autumn")
+    for j, heading in enumerate(headings):
+        label(776 + j*108, 109, heading, 17, muted, 600, "middle")
 
     for i, model in enumerate(models):
         group = by_model[model]
@@ -70,7 +71,7 @@ def render(rows, models, efforts):
     label(30, 610, "GPT-6 Luna", 22, weight=700)
     label(30, 636, "Correct out of 24 per cell", 16, muted)
     for j, day in enumerate(days):
-        label(148+j*76, 672, ["Normal", "Spring", "Autumn"][j], 15, muted, 600, "middle")
+        label(148+j*76, 672, headings[j], 15, muted, 600, "middle")
         for i, effort in enumerate(efforts):
             y = 684 + i*39
             if j == 0:
@@ -79,7 +80,7 @@ def render(rows, models, efforts):
             hits = sum(r["correct"] for r in subset)
             cell(114+j*76, y, hits/len(subset), hits, 68)
 
-    label(395, 610, "Size of the miss", 22, weight=700)
+    label(395, 610, "Error in hours", 22, weight=700)
     label(395, 636, f"Reported − actual · {sum(errors.values())} misses", 16, muted)
     deltas = [-120, -60, 60, 120]
     counts = [errors[d] for d in deltas] + [sum(n for d, n in errors.items() if d not in deltas)]
@@ -89,7 +90,7 @@ def render(rows, models, efforts):
         box(460, y+2, n/max(counts)*174, 13, orange, 3)
         label(678, y+14, n, 17, ink, 600, "end")
 
-    label(745, 610, "Same flight, typos", 22, weight=700)
+    label(745, 610, "Clean vs. typos", 22, weight=700)
     label(745, 636, f"{len(pairs)} pairs matched by model,", 16, muted)
     label(745, 657, "effort, flight and repeat", 16, muted)
     paired = Counter((v["clean"], v["typos"]) for v in pairs.values())

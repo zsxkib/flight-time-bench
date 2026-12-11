@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 830" width="1080" height="830">
 <title>Flight time bench · December 2026 · No tools</title>
-<rect width="1080" height="830" fill="#fbfcfe" rx="16"/>
+<rect width="1080" height="830" fill="#ffffff" rx="16"/>
 <g font-family="Arial, Helvetica, sans-serif" style="font-variant-numeric:tabular-nums">
-<text x="30" y="42" fill="#142943" font-size="24" font-weight="700" text-anchor="start">Correct out of 72</text>
-<text x="728" y="42" fill="#142943" font-size="24" font-weight="700" text-anchor="start">Accuracy by day</text>
-<text x="30" y="68" fill="#53657c" font-size="16" font-weight="400" text-anchor="start">Each bar covers 18 flights × 2 spellings × 2 repeats.</text>
-<text x="728" y="68" fill="#53657c" font-size="16" font-weight="400" text-anchor="start">All tested efforts pooled per model.</text>
-<text x="30" y="109" fill="#53657c" font-size="17" font-weight="600" text-anchor="start">Model</text>
+<text x="30" y="42" fill="#142943" font-size="24" font-weight="700" text-anchor="start">Correct answers by reasoning effort</text>
+<text x="728" y="42" fill="#142943" font-size="24" font-weight="700" text-anchor="start">Accuracy by clock change</text>
+<text x="30" y="68" fill="#53657c" font-size="16" font-weight="400" text-anchor="start">Out of 72 per bar (18 flights × 2 spellings × 2 repeats).</text>
+<text x="728" y="68" fill="#53657c" font-size="16" font-weight="400" text-anchor="start">All tested efforts combined per model.</text>
+<text x="30" y="109" fill="#53657c" font-size="17" font-weight="600" text-anchor="start">GPT model</text>
 <text x="186" y="109" fill="#53657c" font-size="17" font-weight="600" text-anchor="start">Low</text>
 <text x="364" y="109" fill="#53657c" font-size="17" font-weight="600" text-anchor="start">Medium</text>
 <text x="542" y="109" fill="#53657c" font-size="17" font-weight="600" text-anchor="start">High</text>
-<text x="776" y="109" fill="#53657c" font-size="17" font-weight="600" text-anchor="middle">Ordinary</text>
+<text x="776" y="109" fill="#53657c" font-size="17" font-weight="600" text-anchor="middle">No shift</text>
 <text x="884" y="109" fill="#53657c" font-size="17" font-weight="600" text-anchor="middle">Spring</text>
 <text x="992" y="109" fill="#53657c" font-size="17" font-weight="600" text-anchor="middle">Autumn</text>
 <text x="30" y="143" fill="#142943" font-size="19" font-weight="600" text-anchor="start">6.3 Astra</text>
@@ -182,7 +182,7 @@
 <rect x="715" y="590" width="1.00" height="210" fill="#dce4ed" rx="0"/>
 <text x="30" y="610" fill="#142943" font-size="22" font-weight="700" text-anchor="start">GPT-6 Luna</text>
 <text x="30" y="636" fill="#53657c" font-size="16" font-weight="400" text-anchor="start">Correct out of 24 per cell</text>
-<text x="148" y="672" fill="#53657c" font-size="15" font-weight="600" text-anchor="middle">Normal</text>
+<text x="148" y="672" fill="#53657c" font-size="15" font-weight="600" text-anchor="middle">No shift</text>
 <text x="30" y="707" fill="#142943" font-size="17" font-weight="400" text-anchor="start">Low</text>
 <rect x="114" y="684" width="68.00" height="33" fill="#d9eee7" rx="4"/>
 <text x="148.0" y="707" fill="#142943" font-size="17" font-weight="600" text-anchor="middle">12</text>
@@ -206,7 +206,7 @@
 <text x="300.0" y="746" fill="#142943" font-size="17" font-weight="600" text-anchor="middle">5</text>
 <rect x="266" y="762" width="68.00" height="33" fill="#00564e" rx="4"/>
 <text x="300.0" y="785" fill="white" font-size="17" font-weight="600" text-anchor="middle">24</text>
-<text x="395" y="610" fill="#142943" font-size="22" font-weight="700" text-anchor="start">Size of the miss</text>
+<text x="395" y="610" fill="#142943" font-size="22" font-weight="700" text-anchor="start">Error in hours</text>
 <text x="395" y="636" fill="#53657c" font-size="16" font-weight="400" text-anchor="start">Reported − actual · 160 misses</text>
 <text x="395" y="672" fill="#142943" font-size="16" font-weight="400" text-anchor="start">−2 h</text>
 <rect x="460" y="660" width="21.16" height="13" fill="#c04b29" rx="3"/>
@@ -223,7 +223,7 @@
 <text x="395" y="792" fill="#142943" font-size="16" font-weight="400" text-anchor="start">Other</text>
 <rect x="460" y="780" width="18.81" height="13" fill="#c04b29" rx="3"/>
 <text x="678" y="792" fill="#142943" font-size="17" font-weight="600" text-anchor="end">8</text>
-<text x="745" y="610" fill="#142943" font-size="22" font-weight="700" text-anchor="start">Same flight, typos</text>
+<text x="745" y="610" fill="#142943" font-size="22" font-weight="700" text-anchor="start">Clean vs. typos</text>
 <text x="745" y="636" fill="#53657c" font-size="16" font-weight="400" text-anchor="start">972 pairs matched by model,</text>
 <text x="745" y="657" fill="#53657c" font-size="16" font-weight="400" text-anchor="start">effort, flight and repeat</text>
 <text x="745" y="695" fill="#142943" font-size="16" font-weight="400" text-anchor="start">Both right</text>
