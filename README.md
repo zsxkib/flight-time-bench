@@ -1,6 +1,6 @@
 # Flight Time Bench
 
-![At Helsinki Airport, the board shows GPT-6 Luna's results. Low scored 18/72 and high scored 72/72.](charts/gate.gif)
+![The Helsinki gate board shows GPT-6 Luna got 18/72 right with thinking set to low and 72/72 on high.](charts/gate.gif)
 
 I’m at the airport. I ask GPT how long my flight is.
 
