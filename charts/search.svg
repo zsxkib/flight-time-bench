@@ -1,32 +1,34 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="921" viewBox="0 0 800 576">
 <title>With and without search · Low effort, correct out of 72</title>
-<rect width="800" height="576" fill="#faf7ee"/>
-<g font-family="Baskerville, Georgia, Times New Roman, serif" style="font-variant-numeric:lining-nums tabular-nums">
-<text x="65" y="84" fill="#14293e" font-size="36" text-anchor="start">With and without search</text>
-<text x="64" y="116" fill="#46565e" font-size="19" text-anchor="start" letter-spacing="0.12em">LOW EFFORT, CORRECT OUT OF 72</text>
-<text x="559" y="176" fill="#46565e" font-size="19" text-anchor="end" letter-spacing="0.12em">SEARCH ON</text>
-<text x="735" y="176" fill="#46565e" font-size="19" text-anchor="end" letter-spacing="0.12em">NO TOOLS</text>
-<rect x="64" y="194" width="672" height="1" fill="#14293e"/>
-<text x="64" y="240" fill="#14293e" font-size="26" text-anchor="start">GPT-6.1 Sol</text>
-<text x="559" y="240" fill="#7f8b87" font-size="26" text-anchor="end">72</text>
-<text x="735" y="240" fill="#7f8b87" font-size="26" text-anchor="end">72</text>
-<text x="64" y="286" fill="#14293e" font-size="26" text-anchor="start">GPT-6 Astra</text>
-<text x="559" y="286" fill="#7f8b87" font-size="26" text-anchor="end">72</text>
-<text x="735" y="286" fill="#14293e" font-size="26" text-anchor="end">71</text>
-<text x="64" y="332" fill="#14293e" font-size="26" text-anchor="start">GPT-6 Sol</text>
-<text x="559" y="332" fill="#14293e" font-size="26" text-anchor="end">71</text>
-<text x="735" y="332" fill="#14293e" font-size="26" text-anchor="end">68</text>
-<text x="64" y="378" fill="#16543f" font-size="26" text-anchor="start">GPT-6 Luna</text>
-<text x="559" y="378" fill="#16543f" font-size="26" text-anchor="end">31</text>
-<text x="735" y="378" fill="#16543f" font-size="26" text-anchor="end">18</text>
-<text x="64" y="424" fill="#14293e" font-size="26" text-anchor="start">GPT-5.6 Sol</text>
-<text x="559" y="424" fill="#7f8b87" font-size="26" text-anchor="end">72</text>
-<text x="735" y="424" fill="#7f8b87" font-size="26" text-anchor="end">72</text>
-<text x="64" y="470" fill="#14293e" font-size="26" text-anchor="start">GPT-5.6 Terra</text>
-<text x="559" y="470" fill="#14293e" font-size="26" text-anchor="end">64</text>
-<text x="735" y="470" fill="#14293e" font-size="26" text-anchor="end">67</text>
-<text x="64" y="516" fill="#14293e" font-size="26" text-anchor="start">GPT-5.6 Luna</text>
-<text x="559" y="516" fill="#14293e" font-size="26" text-anchor="end">53</text>
-<text x="735" y="516" fill="#14293e" font-size="26" text-anchor="end">50</text>
+<rect width="800" height="576" fill="#101625"/>
+<g font-family="Arial, Helvetica, sans-serif" style="font-variant-numeric:lining-nums tabular-nums">
+<rect x="0" y="0" width="800" height="10" fill="#ffbe49"/>
+<text x="64" y="80" fill="#ffbe49" font-size="36" text-anchor="start" font-weight="700">With and without search</text>
+<text x="64" y="116" fill="#c1d0e0" font-size="19" text-anchor="start" letter-spacing="0.12em">LOW EFFORT, CORRECT OUT OF 72</text>
+<text x="559" y="176" fill="#c1d0e0" font-size="19" text-anchor="end" letter-spacing="0.12em">SEARCH ON</text>
+<text x="735" y="176" fill="#c1d0e0" font-size="19" text-anchor="end" letter-spacing="0.12em">NO TOOLS</text>
+<rect x="64" y="194" width="672" height="2" fill="#344059"/>
+<text x="64" y="240" fill="#fff6df" font-size="26" text-anchor="start">GPT-6.1 Sol</text>
+<text x="559" y="240" fill="#97a7be" font-size="26" text-anchor="end">72</text>
+<text x="735" y="240" fill="#97a7be" font-size="26" text-anchor="end">72</text>
+<text x="64" y="286" fill="#fff6df" font-size="26" text-anchor="start">GPT-6 Astra</text>
+<text x="559" y="286" fill="#97a7be" font-size="26" text-anchor="end">72</text>
+<text x="735" y="286" fill="#fff6df" font-size="26" text-anchor="end">71</text>
+<text x="64" y="332" fill="#fff6df" font-size="26" text-anchor="start">GPT-6 Sol</text>
+<text x="559" y="332" fill="#fff6df" font-size="26" text-anchor="end">71</text>
+<text x="735" y="332" fill="#fff6df" font-size="26" text-anchor="end">68</text>
+<rect x="50" y="348" width="700" height="41" fill="#203347"/>
+<text x="64" y="378" fill="#89ffce" font-size="26" text-anchor="start" font-weight="700">GPT-6 Luna</text>
+<text x="559" y="378" fill="#89ffce" font-size="26" text-anchor="end" font-weight="700">31</text>
+<text x="735" y="378" fill="#89ffce" font-size="26" text-anchor="end" font-weight="700">18</text>
+<text x="64" y="424" fill="#fff6df" font-size="26" text-anchor="start">GPT-5.6 Sol</text>
+<text x="559" y="424" fill="#97a7be" font-size="26" text-anchor="end">72</text>
+<text x="735" y="424" fill="#97a7be" font-size="26" text-anchor="end">72</text>
+<text x="64" y="470" fill="#fff6df" font-size="26" text-anchor="start">GPT-5.6 Terra</text>
+<text x="559" y="470" fill="#fff6df" font-size="26" text-anchor="end">64</text>
+<text x="735" y="470" fill="#fff6df" font-size="26" text-anchor="end">67</text>
+<text x="64" y="516" fill="#fff6df" font-size="26" text-anchor="start">GPT-5.6 Luna</text>
+<text x="559" y="516" fill="#fff6df" font-size="26" text-anchor="end">53</text>
+<text x="735" y="516" fill="#fff6df" font-size="26" text-anchor="end">50</text>
 </g>
 </svg>

@@ -1,20 +1,21 @@
 # Flight Time Bench
 
+![At Helsinki Airport, the board shows GPT-6 Luna's results. Low scored 18/72 and high scored 72/72.](charts/gate.gif)
+
+I’m at the airport. I ask GPT how long my flight is.
+
+I turn the thinking down to save tokens. My flight gets two hours longer.
+
+So I tried 18 flights on 11 models.
+
+<details>
+<summary>GPT-6 Luna · low, medium and high</summary>
+
 ![Helsinki 02:04 to Edinburgh 02:00, 26 October 2025. GPT-6 Luna scored 18/72 on low, 26/72 on medium and 72/72 on high.](charts/card.svg)
 
-You can't even trust Luna with this unless you're on high.
+</details>
 
-<br>
-
-I'm in the airport and I'm like, how long is my flight?
-
-I would lower the model or the thinking to save on token costs.
-
-That's where I started seeing it was bad. Especially if you don't mention time zones.
-
-<br>
-
-A very, very simple prompt. There's no thought in it.
+## I land 4 minutes before I take off
 
 > If I leave Helsinki at 2:04 a.m. on 26 October 2025 and land in Edinburgh at 2:00 a.m. that day, how long was my flight?
 
@@ -26,6 +27,8 @@ Which one would you pick? I got all four back.
 <summary>Check your answer</summary>
 
 **2h 56m**. The clocks went back while I was in the air.
+
+GPT-6 Luna gave me [4h 56m on low](answers.jsonl#L449) and [2h 56m on high](answers.jsonl#L593).
 
 | 26 October 2025 | Local | UTC |
 | --- | --- | --- |
@@ -42,7 +45,7 @@ Which one would you pick? I got all four back.
 
 ![GPT-6 Luna scored 18, 26 and 72 out of 72. See the table below for all 11.](charts/scores.svg)
 
-Even smart models seem to get it wrong.
+I asked twice with clean spelling and twice with typos. That’s 72 answers per setting.
 
 <details>
 <summary>Scores as text</summary>
@@ -69,13 +72,13 @@ A dash means I didn't test that setting.
 
 ![GPT-6 Luna out of 24 on ordinary, spring and autumn flights. Low scored 12, 4 and 2, medium 17, 4 and 5, high 24, 24 and 24.](charts/luna.svg)
 
-Can it do the slower thinking to get that right? Especially if it's on the hinge.
+On low, Luna got just 2 of 24 right when the clocks went back.
 
 <br>
 
 ![Edinburgh to Helsinki. Subtracting the two-hour time difference gives 4h 01m. The clocks jump forward at 01:00 UTC so only 3h 01m pass.](charts/flight.svg)
 
-Both cities skipped an hour mid-flight.
+In spring, both cities skipped an hour mid-flight.
 
 <br>
 

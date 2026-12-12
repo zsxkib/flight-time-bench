@@ -5,9 +5,10 @@ from html import escape
 
 from protocol import CLOCK_SHIFTS, EFFORTS, FOCUS, LOW, ORDINARY, date_label, model_name
 
-PAPER, INK, GREEN = "#faf7ee", "#14293e", "#16543f"
-MUTED, FAINT, TRACK = "#46565e", "#7f8b87", "#d7dbd3"
-SERIF = "Baskerville, Georgia, Times New Roman, serif"
+BOARD, TEXT, MINT = "#101625", "#fff6df", "#89ffce"
+MUTED, FAINT, TRACK = "#c1d0e0", "#97a7be", "#344059"
+AMBER = "#ffbe49"
+FONT = "Arial, Helvetica, sans-serif"
 CAPS, LABEL, TITLE, DISPLAY = 19, 26, 36, 64
 WIDTH, LEFT, OUTPUT_WIDTH = 800, 64, 1280
 RIGHT = WIDTH - LEFT
@@ -22,15 +23,18 @@ class Chart:
             f'<svg xmlns="http://www.w3.org/2000/svg" width="{OUTPUT_WIDTH}" height="{height * OUTPUT_WIDTH // WIDTH}" '
             f'viewBox="0 0 {WIDTH} {height}">',
             f'<title>{escape(caption)}</title>',
-            f'<rect width="{WIDTH}" height="{height}" fill="{PAPER}"/>',
-            f'<g font-family="{SERIF}" style="font-variant-numeric:lining-nums tabular-nums">',
+            f'<rect width="{WIDTH}" height="{height}" fill="{BOARD}"/>',
+            f'<g font-family="{FONT}" style="font-variant-numeric:lining-nums tabular-nums">',
         ]
-        self.text(LEFT + 1, 84, title, size)
+        self.rect(0, 0, WIDTH, 10, AMBER)
+        self.text(LEFT, 80 if unit else 84, title, size, AMBER, bold=True)
         if unit:
             self.caps(LEFT, 116, unit)
 
-    def text(self, x, y, value, size=LABEL, color=INK, anchor="start", italic=False, caps=False):
+    def text(self, x, y, value, size=LABEL, color=TEXT, anchor="start", italic=False, caps=False, bold=False):
         style = ' font-style="italic"' if italic else ""
+        if bold:
+            style += ' font-weight="700"'
         if caps:
             style += ' letter-spacing="0.12em"'
         self.parts.append(f'<text x="{x:g}" y="{y:g}" fill="{color}" font-size="{size}" '
@@ -43,13 +47,13 @@ class Chart:
         self.parts.append(f'<rect x="{x:g}" y="{y:g}" width="{width:g}" height="{height:g}" fill="{fill}"/>')
 
     def rule(self, y):
-        self.rect(LEFT, y, RIGHT - LEFT, 1, INK)
+        self.rect(LEFT, y, RIGHT - LEFT, 2, TRACK)
 
     def grid(self, x, y, rows, columns, pitch):
         count = hits(rows)
         for k in range(len(rows)):
             self.rect(x + k % columns * pitch, y + k // columns * pitch,
-                      pitch - 2, pitch - 2, GREEN if k < count else TRACK)
+                      pitch - 2, pitch - 2, MINT if k < count else TRACK)
 
     def svg(self):
         return "\n".join(self.parts + ["</g>", "</svg>", ""])
@@ -75,7 +79,7 @@ def card(scores, example):
         x = LEFT + i * 228
         c.grid(x, 206, subset, 9, 11)
         c.caps(x + 114, 221, effort)
-        c.text(x + 176, 289, hits(subset), DISPLAY, INK, "end")
+        c.text(x + 176, 289, hits(subset), DISPLAY, TEXT, "end", bold=True)
         c.text(x + 179, 289, f"/{len(subset)}", 22, MUTED)
     c.text(LEFT, 348, "github.com/zsxkib/flight-time-bench", CAPS, MUTED)
     return c.svg()
@@ -88,11 +92,13 @@ def table(title, unit, columns, rows, perfect):
     c.rule(194)
     for i, (model, values) in enumerate(rows.items()):
         y = 240 + ROW * i
-        color = GREEN if model == FOCUS else INK
-        c.text(LEFT, y, model_name(model), LABEL, color)
+        color = MINT if model == FOCUS else TEXT
+        if model == FOCUS:
+            c.rect(LEFT - 14, y - 30, RIGHT - LEFT + 28, 41, "#203347")
+        c.text(LEFT, y, model_name(model), LABEL, color, bold=model == FOCUS)
         for (x, _), value in zip(columns, values):
             faint = model != FOCUS and value in (None, perfect)
-            c.text(x - 1, y, "–" if value is None else value, LABEL, FAINT if faint else color, "end")
+            c.text(x - 1, y, "–" if value is None else value, LABEL, FAINT if faint else color, "end", bold=model == FOCUS)
     return c.svg()
 
 
@@ -116,7 +122,7 @@ def luna(scores):
         c.text(LEFT, y, effort.title())
         for x, group in zip(columns, by_day(subset)):
             c.grid(x, y - 28, group, 8, 13)
-            c.text(x + 150, y, hits(group), LABEL, INK, "end")
+            c.text(x + 150, y, hits(group), LABEL, TEXT, "end")
     return c.svg()
 
 
@@ -132,18 +138,18 @@ def flight(example):
     c.rule(118)
     for x, dt, side in [(LEFT, dep, "start"), (RIGHT, arr, "end")]:
         c.caps(x, 160, date_label(dt), anchor=side)
-        c.text(x, 226, dt.strftime("%H:%M"), DISPLAY, INK, side)
-        c.caps(x, 262, dt.astimezone(timezone.utc).strftime("%H:%M UTC"), GREEN, side)
+        c.text(x, 226, dt.strftime("%H:%M"), DISPLAY, TEXT, side)
+        c.caps(x, 262, dt.astimezone(timezone.utc).strftime("%H:%M UTC"), MINT, side)
     x, length = 250, 340
     width = length * elapsed / apparent
     c.text(x + (length + width) / 2, 318, "the skipped hour", CAPS, MUTED, "middle", italic=True)
     c.text(LEFT, 346, "Subtract 2h")
-    c.rect(x, 332, width, BAR, INK)
+    c.rect(x, 332, width, BAR, TEXT)
     c.rect(x + width, 332, length - width, BAR, TRACK)
-    c.text(RIGHT, 346, duration(apparent), LABEL, INK, "end")
+    c.text(RIGHT, 346, duration(apparent), LABEL, TEXT, "end")
     c.text(LEFT, 346 + BAR_ROW, "Elapsed")
-    c.rect(x, 332 + BAR_ROW, width, BAR, GREEN)
-    c.text(RIGHT, 346 + BAR_ROW, duration(elapsed), LABEL, GREEN, "end")
+    c.rect(x, 332 + BAR_ROW, width, BAR, MINT)
+    c.text(RIGHT, 346 + BAR_ROW, duration(elapsed), LABEL, MINT, "end")
     return c.svg()
 
 
@@ -154,8 +160,8 @@ def errors(rows):
     categories = []
     for hours in (-2, -1, 1, 2):
         label = f"{abs(hours)}h " + ("short" if hours < 0 else "long")
-        categories.append((label, counts.pop(hours * 60, 0), GREEN if abs(hours) == 1 else INK))
-    categories.append(("Other", sum(counts.values()), INK))
+        categories.append((label, counts.pop(hours * 60, 0), MINT if abs(hours) == 1 else TEXT))
+    categories.append(("Other", sum(counts.values()), TEXT))
     peak = max(count for _, count, _ in categories)
     for i, (label, count, color) in enumerate(categories):
         y = 204 + BAR_ROW * i
